@@ -9,22 +9,233 @@ initBookDiorama();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function runCharlesIntro() {
+  const intro = document.getElementById('charles-intro');
+  if (!intro) return;
+
+  const backdrop = document.getElementById('intro-backdrop');
+  const portrait = document.getElementById('intro-portrait');
+  const portraitImg = document.getElementById('intro-portrait-img');
+  const wordFirst = document.getElementById('intro-word-first');
+  const wordLast = document.getElementById('intro-word-last');
+  const heroMedia = document.querySelector('#hero .hero__cinema-media');
+  const heroCopy = document.querySelector('#hero .hero__cinema-copy');
+  const navBrand = document.querySelector('#site-header .brand-lockup__name');
+  const siteHeader = document.getElementById('site-header');
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    intro.style.display = 'none';
+    intro.style.pointerEvents = 'none';
+    intro.classList.add('is-done');
+    if (heroMedia) heroMedia.style.opacity = '';
+    if (heroCopy) {
+      heroCopy.style.opacity = '';
+      heroCopy.style.transform = '';
+    }
+    if (navBrand) navBrand.style.opacity = '';
+    if (siteHeader) siteHeader.style.opacity = '';
+    document.documentElement.classList.add('intro-done');
+  };
+
+  // Skip immediately for reduced motion or if user loaded scrolled down the page
+  if (prefersReducedMotion || window.scrollY > 40) {
+    cleanup();
+    return;
+  }
+
+  // Hard failsafe: never allow intro to stay stuck under any circumstance
+  const safetyTimer = window.setTimeout(cleanup, 3100);
+
+  try {
+    if (!portrait || !portraitImg || !wordFirst || !wordLast || !heroMedia || !navBrand) {
+      cleanup();
+      window.clearTimeout(safetyTimer);
+      return;
+    }
+
+    // Prepare underlying real targets so there is zero double-image flicker
+    heroMedia.style.opacity = '0';
+    navBrand.style.opacity = '0';
+    if (heroCopy) {
+      heroCopy.style.opacity = '0';
+      heroCopy.style.transform = 'translateY(18px)';
+    }
+
+    const isMobile = window.innerWidth < 810;
+    const startClip = isMobile ? 'inset(22% 16% round 10px)' : 'inset(20% 33% round 10px)';
+
+    gsap.set(portrait, { clipPath: startClip });
+    gsap.set(portraitImg, { scale: 1.2 });
+
+    // Trigger letter reveal upward via CSS class
+    requestAnimationFrame(() => {
+      intro.classList.add('is-revealing');
+    });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        window.clearTimeout(safetyTimer);
+        cleanup();
+      }
+    });
+
+    // Phase 1: subtle portrait breathe while letters rise
+    tl.to(portraitImg, { scale: 1.13, duration: 0.9, ease: 'power2.out' }, 0.05);
+
+    // Phase 2: FLIP glide portrait -> Hero slot, "Charles" & "Gragg" -> Navbar brand lockup
+    tl.add(() => {
+      const targetMediaRect = heroMedia.getBoundingClientRect();
+      const targetBrandRect = navBrand.getBoundingClientRect();
+      const firstRect = wordFirst.getBoundingClientRect();
+      const lastRect = wordLast.getBoundingClientRect();
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Compute exact clip-path inset for portrait to match heroMedia rectangle
+      const topPct = Math.max(0, (targetMediaRect.top / vh) * 100);
+      const rightPct = Math.max(0, ((vw - targetMediaRect.right) / vw) * 100);
+      const bottomPct = Math.max(0, ((vh - targetMediaRect.bottom) / vh) * 100);
+      const leftPct = Math.max(0, (targetMediaRect.left / vw) * 100);
+
+      // Compute exact scale & translation for "Charles" and "Gragg" into navbar brandLockup
+      const brandHeight = Math.max(targetBrandRect.height, 16);
+      const firstScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(firstRect.height, 24)));
+      const lastScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(lastRect.height, 24)));
+
+      const targetFirstCenterX = targetBrandRect.left + targetBrandRect.width * 0.34;
+      const targetLastCenterX = targetBrandRect.left + targetBrandRect.width * 0.78;
+      const targetCenterY = targetBrandRect.top + targetBrandRect.height * 0.5;
+
+      const firstDx = targetFirstCenterX - (firstRect.left + firstRect.width * 0.5);
+      const firstDy = targetCenterY - (firstRect.top + firstRect.height * 0.5);
+      const lastDx = targetLastCenterX - (lastRect.left + lastRect.width * 0.5);
+      const lastDy = targetCenterY - (lastRect.top + lastRect.height * 0.5);
+
+      const moveTl = gsap.timeline();
+
+      moveTl
+        .to(
+          portrait,
+          {
+            clipPath: `inset(${topPct.toFixed(2)}% ${rightPct.toFixed(2)}% ${bottomPct.toFixed(2)}% ${leftPct.toFixed(2)}% round 0px)`,
+            duration: 0.92,
+            ease: 'power4.inOut'
+          },
+          0
+        )
+        .to(
+          portraitImg,
+          {
+            scale: 1,
+            x: (targetMediaRect.left + targetMediaRect.width / 2) - vw / 2,
+            y: (targetMediaRect.top + targetMediaRect.height / 2) - vh / 2,
+            width: targetMediaRect.width,
+            height: targetMediaRect.height,
+            duration: 0.92,
+            ease: 'power4.inOut'
+          },
+          0
+        )
+        .to(
+          wordFirst,
+          {
+            x: firstDx,
+            y: firstDy,
+            scale: firstScale,
+            duration: 0.88,
+            ease: 'power4.inOut'
+          },
+          0.02
+        )
+        .to(
+          wordLast,
+          {
+            x: lastDx,
+            y: lastDy,
+            scale: lastScale,
+            duration: 0.88,
+            ease: 'power4.inOut'
+          },
+          0.02
+        )
+        .to(
+          backdrop,
+          {
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          },
+          0.32
+        )
+        .to(
+          heroCopy,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: 'power3.out'
+          },
+          0.48
+        )
+        .to(
+          [wordFirst, wordLast],
+          {
+            opacity: 0,
+            duration: 0.22,
+            ease: 'power1.out'
+          },
+          0.74
+        )
+        .to(
+          navBrand,
+          {
+            opacity: 1,
+            duration: 0.22,
+            ease: 'power1.out'
+          },
+          0.72
+        )
+        .to(
+          heroMedia,
+          {
+            opacity: 1,
+            duration: 0.2,
+            ease: 'power1.out'
+          },
+          0.76
+        )
+        .to(
+          portrait,
+          {
+            opacity: 0,
+            duration: 0.22,
+            ease: 'power1.out'
+          },
+          0.78
+        );
+    }, 0.96);
+
+    // Reserve timeline length for Phase 2 completion
+    tl.to({}, { duration: 1.05 });
+  } catch (err) {
+    console.warn('Intro transition fallback:', err);
+    window.clearTimeout(safetyTimer);
+    cleanup();
+  }
+}
+
+runCharlesIntro();
+
 if (prefersReducedMotion) {
   const bruxFill = document.getElementById('brux-scroll-fill');
   const bruxOutline = document.getElementById('brux-scroll-outline');
   if (bruxFill) bruxFill.style.opacity = '1';
   if (bruxOutline) bruxOutline.style.opacity = '0';
 } else {
-  // 1. Clean Cinema Bleed Hero Entrance
-  const heroItems = gsap.utils.toArray('#hero [data-hero-enter]');
-  if (heroItems.length) {
-    gsap.fromTo(
-      heroItems,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' }
-    );
-  }
-
   // 2. Sticky / Scrubbed Background Parallax & 3D Section HUD Entrance
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -218,23 +429,41 @@ if (prefersReducedMotion) {
       const topLines = domTree.querySelectorAll('.tree-line:not(.tree-line--leaf)');
       const leafLines = domTree.querySelectorAll('.tree-line--leaf');
 
-      gsap.set([rootNode, ...branchNodes, ...outcomeNodes], { opacity: 0, y: 26, scale: 0.97 });
+      const allNodes = [rootNode, ...branchNodes, ...outcomeNodes].filter(Boolean);
+      if (window.innerWidth < 860) {
+        allNodes.forEach((node) => {
+          gsap.fromTo(
+            node,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: node, start: 'top 90%', once: true }
+            }
+          );
+        });
+      } else {
+        gsap.set(allNodes, { opacity: 0, y: 26, scale: 0.97 });
 
-      const treeTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: domTree,
-          start: 'top 86%',
-          end: 'bottom 72%',
-          scrub: 0.55
-        }
-      });
+        const treeTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: domTree,
+            start: 'top 86%',
+            end: 'bottom 72%',
+            scrub: 0.55
+          }
+        });
 
-      treeTl
-        .to(rootNode, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power2.out' }, 0)
-        .to(topLines, { strokeDashoffset: 0, duration: 0.22, stagger: 0.03, ease: 'none' }, 0.14)
-        .to(branchNodes, { opacity: 1, y: 0, scale: 1, duration: 0.2, stagger: 0.04, ease: 'power2.out' }, 0.32)
-        .to(leafLines, { strokeDashoffset: 0, duration: 0.18, stagger: 0.03, ease: 'none' }, 0.54)
-        .to(outcomeNodes, { opacity: 1, y: 0, scale: 1, duration: 0.22, stagger: 0.05, ease: 'power2.out' }, 0.7);
+        treeTl
+          .to(rootNode, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power2.out' }, 0)
+          .to(topLines, { strokeDashoffset: 0, duration: 0.22, stagger: 0.03, ease: 'none' }, 0.14)
+          .to(branchNodes, { opacity: 1, y: 0, scale: 1, duration: 0.2, stagger: 0.04, ease: 'power2.out' }, 0.32)
+          .to(leafLines, { strokeDashoffset: 0, duration: 0.18, stagger: 0.03, ease: 'none' }, 0.54)
+          .to(outcomeNodes, { opacity: 1, y: 0, scale: 1, duration: 0.22, stagger: 0.05, ease: 'power2.out' }, 0.7);
+      }
     }
 
     // 2d. Radial Taste-Skill Closing Moment (Centered Short Phrase 1 -> Radial Color Flood -> Phrase 2 + CTA)

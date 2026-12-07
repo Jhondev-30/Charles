@@ -374,7 +374,7 @@ export function initBookDiorama() {
     const h = stage.clientHeight || window.innerHeight;
     if (!w || !h) return;
     camera.aspect = w / h;
-    camera.fov = w < 640 ? 42 : 34;
+    camera.fov = w < 640 ? 48 : w < 900 ? 40 : 34;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
     needsImmediateRender = true;

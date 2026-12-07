@@ -24,6 +24,7 @@ const {
   HeartHandshake,
   HeartPulse,
   LayoutTemplate,
+  Menu,
   Mic,
   Palette,
   Quote,
@@ -41,6 +42,35 @@ const bruxDelays = [0, 0.04, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24];
 
 <Layout>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Opening Intro Transition: Centered Clipped Portrait + Split "Charles / Gragg" -> Morphs into Hero & Navbar -->
+  <div class="intro-stage" id="charles-intro" aria-hidden="true">
+    <div class="intro-backdrop" id="intro-backdrop"></div>
+    <div class="intro-portrait" id="intro-portrait">
+      <img
+        src="/assets/charles-headshot.jpg"
+        alt=""
+        width="720"
+        height="1082"
+        fetchpriority="high"
+        class="intro-portrait__img"
+        id="intro-portrait-img"
+      />
+      <div class="intro-portrait__shade"></div>
+    </div>
+    <div class="intro-words" id="intro-words">
+      <div class="intro-word intro-word--first" id="intro-word-first">
+        {'Charles'.split('').map((ch, idx) => (
+          <span class="intro-ch-mask"><span class="intro-ch" style={`--d:${idx * 38}ms`}>{ch}</span></span>
+        ))}
+      </div>
+      <div class="intro-word intro-word--last" id="intro-word-last">
+        {'Gragg'.split('').map((ch, idx) => (
+          <span class="intro-ch-mask"><span class="intro-ch" style={`--d:${160 + idx * 38}ms`}>{ch}</span></span>
+        ))}
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Smoked-Glass Pill Navigation (Dusk) -->
   <header class="site-header" id="site-header">
@@ -69,7 +99,9 @@ const bruxDelays = [0, 0.04, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24];
           aria-controls="mobile-menu"
           aria-label="Open navigation menu"
         >
-          <span id="menu-morph-slot" aria-hidden="true"></span>
+          <span id="menu-morph-slot" aria-hidden="true">
+            <MorphIcon icon={Menu} size={20} strokeWidth={2} />
+          </span>
         </button>
       </div>
     </div>
