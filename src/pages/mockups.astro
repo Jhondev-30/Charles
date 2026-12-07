@@ -1,0 +1,2320 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import bruxLogo from '../data/brux-logo-paths.json';
+import MorphIcon from 'morphicons/astro';
+import lucide from 'lucide';
+
+const {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Check,
+  ChevronDown,
+  Clock,
+  GraduationCap,
+  Handshake,
+  HeartHandshake,
+  Mic,
+  Pause,
+  Play,
+  Quote,
+  RotateCcw,
+  ShieldCheck,
+  Target,
+  TrendingDown,
+  Users
+} = lucide;
+
+const bruxPaths = bruxLogo.paths;
+const bruxDelays = [0, 80, 120, 180, 240, 300, 360, 420, 480];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charles Gragg — 5 Hero + 5 Section-2 Mockups &amp; Brux Logo Loader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Wix+Madefor+Display:wght@500;600;700;800&family=Wix+Madefor+Text:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #0d0f14;
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        margin: 0;
+      }
+
+      /* Top Switcher Toolbar */
+      .studio-bar {
+        position: sticky;
+        top: 0;
+        z-index: 500;
+        background: rgba(13, 15, 20, 0.94);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px 24px;
+      }
+
+      .studio-bar__inner {
+        max-width: 1380px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .studio-bar__title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 15px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .studio-bar__back {
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--color-accent);
+        text-decoration: none;
+      }
+
+      .studio-bar__groups {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .tab-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tab-group__label {
+        font-size: 12px;
+        color: var(--color-muted);
+        margin-right: 4px;
+      }
+
+      .tab-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #d7dce5;
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 7px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .tab-btn:hover {
+        border-color: var(--color-accent);
+        color: #fff;
+      }
+
+      .tab-btn.is-active {
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+        color: var(--color-accent-ink);
+        font-weight: 600;
+      }
+
+      /* Section Frame Label */
+      .frame-label {
+        max-width: 1380px;
+        margin: 28px auto 12px;
+        padding: 0 24px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .frame-label h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--color-accent);
+      }
+
+      .frame-label span {
+        font-size: 13px;
+        color: var(--color-muted);
+      }
+
+      .mockup-canvas {
+        max-width: 1380px;
+        margin: 0 auto 48px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.65);
+      }
+
+      .variant {
+        display: none;
+      }
+
+      .variant.is-active {
+        display: block;
+      }
+
+      /* Clean Nav Inside Mockups (NO CG box, NO duplicate CTA) */
+      .m-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 48px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .m-nav--light {
+        border-bottom-color: rgba(20, 24, 34, 0.1);
+      }
+
+      .m-nav__brand {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+
+      .m-nav__links {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        opacity: 0.78;
+      }
+
+      .m-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        font-weight: 600;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.18s ease, background-color 0.18s ease;
+      }
+
+      .m-btn:hover {
+        transform: translateY(-2px);
+        background: var(--color-accent-hi);
+      }
+
+      .m-btn--dark {
+        background: #141720;
+        color: #f8f6f2;
+      }
+
+      .m-btn--ghost {
+        background: transparent;
+        color: inherit;
+        border: 1px solid currentColor;
+        opacity: 0.82;
+      }
+
+      .m-icon-inline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* =================================================================
+         HERO 1 — Editorial Magazine Split (55/45 Full-Bleed Studio Portrait)
+         ================================================================= */
+      .h1 {
+        background: var(--color-paper);
+        color: var(--color-ink);
+      }
+
+      .h1__grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        min-height: 620px;
+      }
+
+      .h1__left {
+        padding: 56px 48px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .h1__title {
+        font-family: var(--font-display);
+        font-size: clamp(44px, 4.6vw, 68px);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin: 0 0 20px;
+      }
+
+      .h1__title span {
+        color: var(--color-accent);
+      }
+
+      .h1__lead {
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--color-ink-2);
+        max-width: 490px;
+        margin: 0 0 28px;
+      }
+
+      .h1__proof {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 32px;
+      }
+
+      .h1__proof strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 20px;
+        color: #fff;
+      }
+
+      .h1__proof span {
+        font-size: 12.5px;
+        color: var(--color-muted);
+      }
+
+      .h1__right {
+        position: relative;
+        background: #040508;
+        overflow: hidden;
+      }
+
+      .h1__right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .h1__right::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, var(--color-paper) 0%, transparent 24%);
+      }
+
+      /* =================================================================
+         HERO 2 — Economist / WSJ Masthead (Full-Width Headline + 3-Col Base)
+         ================================================================= */
+      .h2 {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        padding-bottom: 48px;
+      }
+
+      .h2__body {
+        padding: 40px 48px 0;
+      }
+
+      .h2__headline {
+        font-family: var(--font-display);
+        font-size: clamp(46px, 5.8vw, 84px);
+        line-height: 0.94;
+        letter-spacing: -0.035em;
+        margin: 0 0 36px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .h2__headline span {
+        color: var(--color-accent);
+      }
+
+      .h2__cols {
+        display: grid;
+        grid-template-columns: 1fr 310px 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .h2__photo {
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 4 / 4.6;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .h2__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .h2__ledger {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .h2__row {
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .h2__row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .h2__row strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 24px;
+        color: var(--color-accent);
+      }
+
+      .h2__row span {
+        font-size: 13.5px;
+        color: var(--color-ink-2);
+      }
+
+      /* =================================================================
+         HERO 3 — MasterClass / Cinema Dark Bleed (Portrait Left, Copy Right)
+         ================================================================= */
+      .h3 {
+        background: #07090e;
+        color: #f6f4ef;
+      }
+
+      .h3__stage {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        min-height: 620px;
+        align-items: center;
+      }
+
+      .h3__media {
+        position: relative;
+        height: 100%;
+      }
+
+      .h3__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 12%;
+      }
+
+      .h3__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to left, #07090e 4%, transparent 38%),
+                    linear-gradient(to top, #07090e 0%, transparent 25%);
+      }
+
+      .h3__copy {
+        padding: 48px 56px 48px 24px;
+      }
+
+      .h3__title {
+        font-family: var(--font-display);
+        font-size: clamp(42px, 4.4vw, 66px);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin: 0 0 20px;
+      }
+
+      .h3__quote {
+        font-size: 18px;
+        line-height: 1.55;
+        color: #cbd5e1;
+        margin: 0 0 28px;
+        padding-left: 18px;
+        border-left: 2px solid var(--color-accent);
+      }
+
+      .h3__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 32px;
+        font-size: 13px;
+        color: var(--color-muted);
+      }
+
+      /* =================================================================
+         HERO 4 — Swiss Architectural Light Hero (Warm Bone Publication)
+         ================================================================= */
+      .h4 {
+        background: var(--color-well);
+        color: var(--color-well-ink);
+      }
+
+      .h4__grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        padding: 48px;
+        align-items: center;
+      }
+
+      .h4__title {
+        font-family: var(--font-display);
+        font-size: clamp(44px, 4.8vw, 72px);
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        margin: 0 0 20px;
+      }
+
+      .h4__stats {
+        display: flex;
+        gap: 32px;
+        margin: 28px 0 32px;
+        padding: 20px 0;
+        border-top: 1px solid var(--color-well-rule);
+        border-bottom: 1px solid var(--color-well-rule);
+      }
+
+      .h4__stats strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 26px;
+        color: var(--color-well-ink);
+      }
+
+      .h4__stats span {
+        font-size: 12.5px;
+        color: var(--color-well-muted);
+      }
+
+      .h4__frame {
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 4 / 4.8;
+        box-shadow: 0 28px 60px -24px rgba(17, 20, 30, 0.35);
+      }
+
+      .h4__frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      /* =================================================================
+         HERO 5 — Dual-Band Executive Poster (Centered Statement + Visual Deck)
+         ================================================================= */
+      .h5 {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        padding-bottom: 48px;
+      }
+
+      .h5__top {
+        text-align: center;
+        padding: 48px 48px 36px;
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      .h5__title {
+        font-family: var(--font-display);
+        font-size: clamp(42px, 5vw, 72px);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        margin: 0 0 18px;
+      }
+
+      .h5__deck {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        padding: 0 48px;
+        align-items: stretch;
+      }
+
+      .h5__photo {
+        border-radius: 14px;
+        overflow: hidden;
+        height: 300px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .h5__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .h5__panel {
+        border-radius: 14px;
+        background: var(--color-paper-2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .h5__metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* =================================================================
+         SECTION 2 MOCKUPS (Editorial, Visual, Zero AI Boxy Icon Cards)
+         ================================================================= */
+      .s2-wrap {
+        background: var(--color-well);
+        color: var(--color-well-ink);
+        padding: 64px 48px;
+      }
+
+      /* 2A: Editorial Photo Spread + 3 Hairline Rows */
+      .s2a {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .s2a__photo {
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 5 / 4;
+      }
+
+      .s2a__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .s2a__rows {
+        margin-top: 28px;
+      }
+
+      .s2a__row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 12px;
+        border-top: 1px solid var(--color-well-rule);
+        transition: background-color 0.2s ease, padding-left 0.2s ease;
+      }
+
+      .s2a__row:last-child {
+        border-bottom: 1px solid var(--color-well-rule);
+      }
+
+      .s2a__row:hover {
+        background: rgba(20, 24, 34, 0.04);
+        padding-left: 20px;
+      }
+
+      .s2a__row:hover .s2-lucide {
+        color: var(--color-accent-deep);
+        transform: scale(1.12);
+      }
+
+      .s2-lucide {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-well-ink);
+        transition: color 0.2s ease, transform 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      /* 2B: Interactive Audience Switcher */
+      .s2b {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .s2b__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 0;
+      }
+
+      .s2b__tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--color-well-rule);
+        background: transparent;
+        color: var(--color-well-ink);
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .s2b__tab:hover,
+      .s2b__tab.is-active {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        border-color: var(--color-paper);
+      }
+
+      .s2b__panel {
+        padding: 28px;
+        border-radius: 14px;
+        background: var(--color-card);
+        border: 1px solid var(--color-well-rule);
+      }
+
+      /* 2C: Swiss Typographic Ledger (Zero Cards) */
+      .s2c__ledger {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--color-well-rule);
+        border-bottom: 1px solid var(--color-well-rule);
+        margin-bottom: 48px;
+      }
+
+      .s2c__cell {
+        padding: 28px 28px 28px 0;
+      }
+
+      .s2c__cell + .s2c__cell {
+        padding-left: 28px;
+        border-left: 1px solid var(--color-well-rule);
+      }
+
+      .s2c__big {
+        font-family: var(--font-display);
+        font-size: 56px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin-bottom: 10px;
+      }
+
+      .s2c__split {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      /* 2D: Dark Contrast Feature Panel inside Light Well */
+      .s2d__band {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--color-paper);
+        color: var(--color-ink);
+      }
+
+      .s2d__right {
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .s2d__list {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0;
+      }
+
+      .s2d__list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 15px;
+        transition: padding-left 0.2s ease, color 0.2s ease;
+      }
+
+      .s2d__list li:hover {
+        padding-left: 10px;
+        color: var(--color-accent);
+      }
+
+      /* 2E: Visual Milestone Track + Portrait Mosaic */
+      .s2e {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .s2e__track {
+        border-left: 1px solid var(--color-well-rule);
+        padding-left: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .s2e__item {
+        position: relative;
+      }
+
+      .s2e__dot {
+        position: absolute;
+        left: -34px;
+        top: 4px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--color-accent-deep);
+      }
+
+      /* =================================================================
+         BRUX LOGO LOADER (Exact 5600ms Draw -> Fill -> Hold -> Reset)
+         ================================================================= */
+      .brux-loader {
+        position: relative;
+        min-height: 540px;
+        background: #182b35;
+        display: grid;
+        place-items: center;
+        padding: 48px 24px;
+      }
+
+      .brux-loader__svg {
+        width: clamp(280px, 58vw, 620px);
+        max-width: 84vw;
+        height: auto;
+        overflow: visible;
+      }
+
+      .brux-loader__controls {
+        position: absolute;
+        right: 24px;
+        bottom: 24px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .brux-ctrl {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(250, 246, 249, 0.22);
+        background: rgba(24, 43, 53, 0.85);
+        color: #faf6f9;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .brux-ctrl:hover {
+        border-color: #f5edde;
+      }
+
+      /* =================================================================
+         6 KEYNOTE PROPOSALS (K1 - K6, Zero AI-Slop, Steel Blue + Dusk)
+         ================================================================= */
+      .k-head {
+        max-width: 680px;
+        margin-bottom: 40px;
+      }
+
+      .k-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent-deep);
+        margin-bottom: 12px;
+      }
+
+      .k-eyebrow--dark {
+        color: var(--color-accent);
+      }
+
+      .k-title {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 3.2vw, 44px);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        margin: 0 0 12px;
+      }
+
+      .k-lead {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--color-well-muted);
+        margin: 0;
+      }
+
+      /* K1 — Interactive Editorial Accordion Index */
+      .k1 {
+        background: var(--color-well);
+        color: var(--color-well-ink);
+        padding: 56px 52px;
+      }
+
+      .k1__list {
+        border-top: 1px solid var(--color-well-rule);
+      }
+
+      .k1__row {
+        border-bottom: 1px solid var(--color-well-rule);
+      }
+
+      .k1__trigger {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        padding: 26px 8px;
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) auto 36px;
+        align-items: center;
+        gap: 24px;
+        text-align: left;
+        cursor: pointer;
+        color: inherit;
+        transition: background-color 0.2s ease;
+      }
+
+      .k1__trigger:hover {
+        background: rgba(15, 23, 42, 0.03);
+      }
+
+      .k1__num {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--color-accent-deep);
+        font-weight: 500;
+      }
+
+      .k1__name {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      .k1__aud {
+        font-size: 13px;
+        color: var(--color-well-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .k1__chev {
+        color: var(--color-accent-deep);
+        transition: transform 0.25s ease;
+        display: inline-flex;
+        justify-content: center;
+      }
+
+      .k1__row.is-open .k1__chev {
+        transform: rotate(180deg);
+      }
+
+      .k1__body {
+        display: none;
+        padding: 0 8px 28px 100px;
+      }
+
+      .k1__row.is-open .k1__body {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+      }
+
+      .k1__desc {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: var(--color-well-muted);
+        margin: 0;
+      }
+
+      .k1__points {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .k1__points li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--color-well-ink);
+      }
+
+      .k1__points svg {
+        color: var(--color-accent-deep);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* K2 — MasterClass Split Stage Viewer */
+      .k2 {
+        background: #ffffff;
+        color: var(--color-well-ink);
+        padding: 56px 52px;
+      }
+
+      .k2__grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 40px;
+        align-items: stretch;
+      }
+
+      .k2__nav {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--color-well-rule);
+      }
+
+      .k2__item {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--color-well-rule);
+        border-left: 3px solid transparent;
+        padding: 24px 20px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .k2__item:hover {
+        background: var(--color-well);
+      }
+
+      .k2__item.is-active {
+        background: var(--color-well);
+        border-left-color: var(--color-accent-deep);
+      }
+
+      .k2__item-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--color-accent-deep);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .k2__item-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--color-well-ink);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .k2__item-sub {
+        font-size: 13.5px;
+        color: var(--color-well-muted);
+      }
+
+      .k2__stage {
+        background: #0b1019;
+        color: #f4f6fa;
+        border-radius: 16px;
+        padding: 40px 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .k2__stage-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13px;
+        color: var(--color-accent);
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .k2__stage-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .k2__stage-title {
+        font-family: var(--font-display);
+        font-size: 32px;
+        line-height: 1.1;
+        margin: 0 0 14px;
+        color: #ffffff;
+      }
+
+      .k2__stage-desc {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #c5cedb;
+        margin: 0 0 24px;
+      }
+
+      .k2__stage-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .k2__stage-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: #e4e9f2;
+      }
+
+      .k2__stage-list svg {
+        color: var(--color-accent);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* K3 — Open Architectural Columns (Zero Cards) */
+      .k3 {
+        background: var(--color-well);
+        color: var(--color-well-ink);
+        padding: 60px 52px;
+      }
+
+      .k3__cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 44px;
+      }
+
+      .k3__col {
+        display: flex;
+        flex-direction: column;
+        padding-top: 24px;
+        border-top: 2px solid var(--color-accent-deep);
+      }
+
+      .k3__num {
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 500;
+        line-height: 1;
+        color: rgba(24, 52, 92, 0.22);
+        margin-bottom: 18px;
+      }
+
+      .k3__title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.18;
+        margin: 0 0 14px;
+        color: var(--color-well-ink);
+      }
+
+      .k3__desc {
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--color-well-muted);
+        margin: 0 0 24px;
+        flex: 1;
+      }
+
+      .k3__foot {
+        padding-top: 16px;
+        border-top: 1px solid var(--color-well-rule);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-accent-deep);
+      }
+
+      /* K4 — Full-Width Alternating Editorial Strips */
+      .k4 {
+        background: #ffffff;
+        color: var(--color-well-ink);
+        padding: 56px 52px;
+      }
+
+      .k4__strips {
+        border-top: 1px solid var(--color-well-rule);
+      }
+
+      .k4__strip {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 48px;
+        padding: 34px 18px;
+        border-bottom: 1px solid var(--color-well-rule);
+        transition: background-color 0.2s ease;
+      }
+
+      .k4__strip:hover {
+        background: var(--color-well);
+      }
+
+      .k4__left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .k4__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--color-accent-deep);
+      }
+
+      .k4__title {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.12;
+        margin: 0;
+      }
+
+      .k4__right p {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: var(--color-well-muted);
+        margin: 0 0 16px;
+      }
+
+      .k4__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13px;
+        color: var(--color-well-ink);
+        font-weight: 500;
+      }
+
+      .k4__meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .k4__meta svg {
+        color: var(--color-accent-deep);
+      }
+
+      /* K5 — Dark Cinema Stage Deck */
+      .k5 {
+        background: #0b0e14;
+        color: #f4f6fa;
+        padding: 60px 52px;
+      }
+
+      .k5__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .k5__panel {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+      }
+
+      .k5__panel:hover {
+        border-color: var(--color-accent);
+        background: rgba(120, 175, 240, 0.05);
+        transform: translateY(-3px);
+      }
+
+      .k5__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .k5__title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.18;
+        margin: 0;
+        color: #ffffff;
+      }
+
+      .k5__desc {
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #b7c2d2;
+        margin: 0;
+        flex: 1;
+      }
+
+      .k5__aud {
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        color: #dde5f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .k5__aud svg {
+        color: var(--color-accent);
+      }
+
+      /* K6 — Flagship + 2 Supporting Editorial Layout */
+      .k6 {
+        background: var(--color-well);
+        color: var(--color-well-ink);
+        padding: 56px 52px;
+      }
+
+      .k6__flagship {
+        background: #0d131f;
+        color: #f4f6fa;
+        border-radius: 16px;
+        padding: 40px 44px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .k6__flag-tag {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .k6__flag-title {
+        font-family: var(--font-display);
+        font-size: 34px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #ffffff;
+      }
+
+      .k6__flag-desc {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #c5cedb;
+        margin: 0;
+      }
+
+      .k6__flag-points {
+        list-style: none;
+        margin: 0;
+        padding: 24px 0 24px 28px;
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .k6__flag-points li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: #e4e9f2;
+      }
+
+      .k6__flag-points svg {
+        color: var(--color-accent);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .k6__pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .k6__sub {
+        background: #ffffff;
+        border: 1px solid var(--color-well-rule);
+        border-radius: 14px;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .k6__sub-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--color-accent-deep);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .k6__sub h3 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        margin: 0;
+        color: var(--color-well-ink);
+      }
+
+      .k6__sub p {
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--color-well-muted);
+        margin: 0;
+      }
+
+      @media (max-width: 960px) {
+        .h1__grid, .h2__cols, .h3__stage, .h4__grid, .h5__deck,
+        .s2a, .s2b, .s2c__ledger, .s2c__split, .s2d__band, .s2e,
+        .k1__row.is-open .k1__body, .k2__grid, .k3__cols, .k4__strip, .k5__grid, .k6__flagship, .k6__pair {
+          grid-template-columns: 1fr;
+        }
+        .k1__trigger {
+          grid-template-columns: 52px 1fr 28px;
+        }
+        .k1__aud {
+          display: none;
+        }
+        .k1__body {
+          padding-left: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Selector Bar -->
+    <div class="studio-bar">
+      <div class="studio-bar__inner">
+        <div class="studio-bar__title">
+          <span>Charles Gragg — Mockup Studio</span>
+          <a href="/" class="studio-bar__back">&larr; Back to Draft</a>
+        </div>
+        <div class="studio-bar__groups">
+          <div class="tab-group" role="tablist" aria-label="Keynote proposals">
+            <span class="tab-group__label">KEYNOTES:</span>
+            <button class="tab-btn is-active" data-group="keynotes" data-target="kn-1">K1. Accordion Index</button>
+            <button class="tab-btn" data-group="keynotes" data-target="kn-2">K2. Split Stage</button>
+            <button class="tab-btn" data-group="keynotes" data-target="kn-3">K3. Open Columns</button>
+            <button class="tab-btn" data-group="keynotes" data-target="kn-4">K4. Editorial Strips</button>
+            <button class="tab-btn" data-group="keynotes" data-target="kn-5">K5. Dark Cinema</button>
+            <button class="tab-btn" data-group="keynotes" data-target="kn-6">K6. Flagship + Pair</button>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Hero proposals">
+            <span class="tab-group__label">HERO:</span>
+            <button class="tab-btn is-active" data-group="hero" data-target="hero-1">1. Editorial Split</button>
+            <button class="tab-btn" data-group="hero" data-target="hero-2">2. Masthead</button>
+            <button class="tab-btn" data-group="hero" data-target="hero-3">3. Cinema Bleed</button>
+            <button class="tab-btn" data-group="hero" data-target="hero-4">4. Swiss Light</button>
+            <button class="tab-btn" data-group="hero" data-target="hero-5">5. Dual Deck</button>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Section 2 proposals">
+            <span class="tab-group__label">SEC 2:</span>
+            <button class="tab-btn is-active" data-group="sec2" data-target="sec2-1">A. Photo + Rows</button>
+            <button class="tab-btn" data-group="sec2" data-target="sec2-2">B. Interactive ICP</button>
+            <button class="tab-btn" data-group="sec2" data-target="sec2-3">C. Swiss Ledger</button>
+            <button class="tab-btn" data-group="sec2" data-target="sec2-4">D. Contrast Band</button>
+            <button class="tab-btn" data-group="sec2" data-target="sec2-5">E. Milestone Track</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6 KEYNOTE PROPOSALS ==================== -->
+    <div class="frame-label">
+      <h2 id="keynotes-caption">Keynote Proposal K1 — Interactive Editorial Accordion Index</h2>
+      <span>Zero AI cards &middot; Zero fake charts &middot; Executive Steel Blue &amp; Dusk palette</span>
+    </div>
+
+    <div class="mockup-canvas">
+      <!-- K1: Interactive Editorial Accordion Index -->
+      <div class="variant is-active" data-variant="keynotes" id="kn-1">
+        <section class="k1">
+          <div class="k-head">
+            <span class="k-eyebrow"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title">Three Keynotes for Executive Rooms</h2>
+            <p class="k-lead">Built from 45+ years inside corporate health plans — practical enough for the Monday morning finance meeting.</p>
+          </div>
+
+          <div class="k1__list">
+            <div class="k1__row is-open">
+              <button type="button" class="k1__trigger" aria-expanded="true">
+                <span class="k1__num">01</span>
+                <h3 class="k1__name">Own Your Health Plan</h3>
+                <span class="k1__aud"><MorphIcon icon={Building2} size={14} /> CEOs &amp; CFOs</span>
+                <span class="k1__chev"><MorphIcon icon={ChevronDown} size={18} /></span>
+              </button>
+              <div class="k1__body">
+                <p class="k1__desc">How mid-market and enterprise leaders stop accepting annual double-digit renewals as inevitable — and treat corporate healthcare as a controllable, owned business unit.</p>
+                <ul class="k1__points">
+                  <li><MorphIcon icon={Check} size={15} /><span>Why passive renewal negotiation locks in structural overspending</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>How fiduciary plan ownership restores board-level cost visibility</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>First 90-day governance actions for executive finance teams</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="k1__row">
+              <button type="button" class="k1__trigger" aria-expanded="false">
+                <span class="k1__num">02</span>
+                <h3 class="k1__name">Self-Funded Cost Control</h3>
+                <span class="k1__aud"><MorphIcon icon={TrendingDown} size={14} /> Finance &amp; Advisors</span>
+                <span class="k1__chev"><MorphIcon icon={ChevronDown} size={18} /></span>
+              </button>
+              <div class="k1__body">
+                <p class="k1__desc">Plain-English blueprint for moving from opaque fully-insured contracts into transparent self-funded, captive, and TPA-managed plan designs without blind risk.</p>
+                <ul class="k1__points">
+                  <li><MorphIcon icon={Check} size={15} /><span>Demystifying stop-loss protection and captive pooling structures</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>Spotting hidden PBM and network markups inside current spend</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>Aligning advisors, TPAs, and C-suite incentives around savings</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="k1__row">
+              <button type="button" class="k1__trigger" aria-expanded="false">
+                <span class="k1__num">03</span>
+                <h3 class="k1__name">Retention Through Benefits</h3>
+                <span class="k1__aud"><MorphIcon icon={Users} size={14} /> HR &amp; People Leaders</span>
+                <span class="k1__chev"><MorphIcon icon={ChevronDown} size={18} /></span>
+              </button>
+              <div class="k1__body">
+                <p class="k1__desc">Why cutting employee benefits backfires — and how smarter plan design delivers stronger care access, lower out-of-pocket friction, and measurable retention gains.</p>
+                <ul class="k1__points">
+                  <li><MorphIcon icon={Check} size={15} /><span>Turning health benefits from a compliance cost into a talent asset</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>Improving care navigation so employees actually use quality care</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>Communicating benefit value clearly across every workforce tier</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- K2: MasterClass Split Stage Viewer -->
+      <div class="variant" data-variant="keynotes" id="kn-2">
+        <section class="k2">
+          <div class="k-head">
+            <span class="k-eyebrow"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title">Three Keynotes for Executive Rooms</h2>
+            <p class="k-lead">Select a keynote to preview the executive thesis, audience fit, and boardroom takeaways.</p>
+          </div>
+
+          <div class="k2__grid">
+            <div class="k2__nav">
+              <button type="button" class="k2__item is-active" data-k2-idx="0">
+                <span class="k2__item-num">KEYNOTE 01</span>
+                <span class="k2__item-title">Own Your Health Plan</span>
+                <span class="k2__item-sub">For CEOs, Founders &amp; CFOs</span>
+              </button>
+              <button type="button" class="k2__item" data-k2-idx="1">
+                <span class="k2__item-num">KEYNOTE 02</span>
+                <span class="k2__item-title">Self-Funded Cost Control</span>
+                <span class="k2__item-sub">For Finance Leaders &amp; Benefits Advisors</span>
+              </button>
+              <button type="button" class="k2__item" data-k2-idx="2">
+                <span class="k2__item-num">KEYNOTE 03</span>
+                <span class="k2__item-title">Retention Through Benefits</span>
+                <span class="k2__item-sub">For HR Executives &amp; People Teams</span>
+              </button>
+            </div>
+
+            <div class="k2__stage" id="k2-stage">
+              <div>
+                <div class="k2__stage-meta">
+                  <span><MorphIcon icon={Clock} size={14} /> 45–60 min Keynote + Executive Q&amp;A</span>
+                  <span><MorphIcon icon={Building2} size={14} /> CEOs &amp; CFOs</span>
+                </div>
+                <h3 class="k2__stage-title">Own Your Health Plan</h3>
+                <p class="k2__stage-desc">How mid-market and enterprise leaders stop accepting annual double-digit renewals as inevitable — and treat corporate healthcare as a controllable, owned business unit.</p>
+                <ul class="k2__stage-list">
+                  <li><MorphIcon icon={Check} size={15} /><span>Why passive renewal negotiation locks in structural overspending</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>How fiduciary plan ownership restores board-level cost visibility</span></li>
+                  <li><MorphIcon icon={Check} size={15} /><span>First 90-day governance actions for executive finance teams</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- K3: Open Architectural Columns -->
+      <div class="variant" data-variant="keynotes" id="kn-3">
+        <section class="k3">
+          <div class="k-head">
+            <span class="k-eyebrow"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title">Three Keynotes for Executive Rooms</h2>
+            <p class="k-lead">Direct, high-clarity programs tailored for national conferences, CEO peer groups, and industry summits.</p>
+          </div>
+
+          <div class="k3__cols">
+            <article class="k3__col">
+              <span class="k3__num">01</span>
+              <h3 class="k3__title">Own Your Health Plan</h3>
+              <p class="k3__desc">How mid-market and enterprise leaders stop renting opaque renewals and reclaim financial ownership of their company's second-largest operating expense.</p>
+              <div class="k3__foot"><MorphIcon icon={Building2} size={15} /> CEOs, Founders &amp; CFOs</div>
+            </article>
+
+            <article class="k3__col">
+              <span class="k3__num">02</span>
+              <h3 class="k3__title">Self-Funded Cost Control</h3>
+              <p class="k3__desc">The practical, jargon-free roadmap for moving into transparent self-funded, captive, and TPA-managed plan designs without exposing the balance sheet.</p>
+              <div class="k3__foot"><MorphIcon icon={TrendingDown} size={15} /> Finance &amp; Benefits Advisors</div>
+            </article>
+
+            <article class="k3__col">
+              <span class="k3__num">03</span>
+              <h3 class="k3__title">Retention Through Benefits</h3>
+              <p class="k3__desc">Why cutting coverage backfires — and how smarter health plan architecture improves employee care access, morale, and long-term talent retention.</p>
+              <div class="k3__foot"><MorphIcon icon={HeartHandshake} size={15} /> HR &amp; People Leaders</div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- K4: Full-Width Alternating Editorial Strips -->
+      <div class="variant" data-variant="keynotes" id="kn-4">
+        <section class="k4">
+          <div class="k-head">
+            <span class="k-eyebrow"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title">Three Keynotes for Executive Rooms</h2>
+          </div>
+
+          <div class="k4__strips">
+            <article class="k4__strip">
+              <div class="k4__left">
+                <span class="k4__tag">01 / FLAGSHIP KEYNOTE</span>
+                <h3 class="k4__title">Own Your Health Plan</h3>
+              </div>
+              <div class="k4__right">
+                <p>Stop accepting annual double-digit renewals as a cost of doing business. Charles lays out the exact executive mindset shift required to govern healthcare like any other core P&amp;L line.</p>
+                <div class="k4__meta">
+                  <span><MorphIcon icon={Building2} size={14} /> CEOs &amp; CFOs</span>
+                  <span><MorphIcon icon={Clock} size={14} /> 45–60 min + Q&amp;A</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="k4__strip">
+              <div class="k4__left">
+                <span class="k4__tag">02 / FINANCIAL ARCHITECTURE</span>
+                <h3 class="k4__title">Self-Funded Cost Control</h3>
+              </div>
+              <div class="k4__right">
+                <p>A plain-English blueprint for transitioning from opaque fully-insured contracts to transparent self-funded, captive, and TPA-managed architectures with disciplined stop-loss protection.</p>
+                <div class="k4__meta">
+                  <span><MorphIcon icon={TrendingDown} size={14} /> Finance &amp; Advisors</span>
+                  <span><MorphIcon icon={Clock} size={14} /> Keynote or Workshop</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="k4__strip">
+              <div class="k4__left">
+                <span class="k4__tag">03 / WORKFORCE ADVANTAGE</span>
+                <h3 class="k4__title">Retention Through Benefits</h3>
+              </div>
+              <div class="k4__right">
+                <p>Why slashing coverage destroys trust — and how smarter network and benefit design lowers company spend while upgrading real care access for employees and their families.</p>
+                <div class="k4__meta">
+                  <span><MorphIcon icon={Users} size={14} /> HR &amp; People Leaders</span>
+                  <span><MorphIcon icon={Clock} size={14} /> 45–60 min + Q&amp;A</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- K5: Dark Cinema Stage Deck -->
+      <div class="variant" data-variant="keynotes" id="kn-5">
+        <section class="k5">
+          <div class="k-head">
+            <span class="k-eyebrow k-eyebrow--dark"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title" style="color:#ffffff;">Three Keynotes for Executive Rooms</h2>
+            <p class="k-lead" style="color:#9aa7ba;">High-authority sessions grounded in 45+ years of real corporate healthcare transformation.</p>
+          </div>
+
+          <div class="k5__grid">
+            <article class="k5__panel">
+              <div class="k5__top">
+                <span>KEYNOTE 01</span>
+                <MorphIcon icon={Target} size={18} />
+              </div>
+              <h3 class="k5__title">Own Your Health Plan</h3>
+              <p class="k5__desc">How leaders stop accepting double-digit renewals as inevitable and treat corporate healthcare as a controllable, owned business unit.</p>
+              <div class="k5__aud"><MorphIcon icon={Building2} size={14} /> CEOs, Founders &amp; CFOs</div>
+            </article>
+
+            <article class="k5__panel">
+              <div class="k5__top">
+                <span>KEYNOTE 02</span>
+                <MorphIcon icon={TrendingDown} size={18} />
+              </div>
+              <h3 class="k5__title">Self-Funded Cost Control</h3>
+              <p class="k5__desc">Plain-English blueprint for moving from opaque fully-insured contracts into transparent self-funded, captive, and TPA-managed plan designs.</p>
+              <div class="k5__aud"><MorphIcon icon={Briefcase} size={14} /> Finance &amp; Benefits Advisors</div>
+            </article>
+
+            <article class="k5__panel">
+              <div class="k5__top">
+                <span>KEYNOTE 03</span>
+                <MorphIcon icon={HeartHandshake} size={18} />
+              </div>
+              <h3 class="k5__title">Retention Through Benefits</h3>
+              <p class="k5__desc">Why cutting coverage backfires — and how smarter plan design delivers stronger employee care access alongside lasting cost discipline.</p>
+              <div class="k5__aud"><MorphIcon icon={Users} size={14} /> HR &amp; People Leaders</div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- K6: Flagship + 2 Supporting Editorial Layout -->
+      <div class="variant" data-variant="keynotes" id="kn-6">
+        <section class="k6">
+          <div class="k-head">
+            <span class="k-eyebrow"><MorphIcon icon={Mic} size={14} /> Signature Keynotes</span>
+            <h2 class="k-title">Three Keynotes for Executive Rooms</h2>
+            <p class="k-lead">Anchored by Charles's flagship boardroom talk, supported by two deep-dive executive programs.</p>
+          </div>
+
+          <article class="k6__flagship">
+            <div>
+              <span class="k6__flag-tag"><MorphIcon icon={Award} size={14} /> Flagship Keynote &middot; CEOs &amp; CFOs</span>
+              <h3 class="k6__flag-title">Own Your Health Plan</h3>
+              <p class="k6__flag-desc">How mid-market and enterprise leaders break the annual renewal cycle and turn corporate healthcare from an unmanageable expense into a governed business asset.</p>
+            </div>
+            <ul class="k6__flag-points">
+              <li><MorphIcon icon={Check} size={15} /><span>Why passive carrier renewals guarantee compounding cost increases</span></li>
+              <li><MorphIcon icon={Check} size={15} /><span>Fiduciary visibility and data ownership at the C-suite table</span></li>
+              <li><MorphIcon icon={Check} size={15} /><span>Immediate 90-day governance roadmap for finance &amp; HR</span></li>
+            </ul>
+          </article>
+
+          <div class="k6__pair">
+            <article class="k6__sub">
+              <span class="k6__sub-num"><MorphIcon icon={TrendingDown} size={14} /> 02 &middot; Finance &amp; Benefits Advisors</span>
+              <h3>Self-Funded Cost Control</h3>
+              <p>Plain-English blueprint for moving from opaque fully-insured contracts into transparent self-funded, captive, and TPA-managed plan designs without blind risk.</p>
+            </article>
+
+            <article class="k6__sub">
+              <span class="k6__sub-num"><MorphIcon icon={HeartHandshake} size={14} /> 03 &middot; HR &amp; People Leaders</span>
+              <h3>Retention Through Benefits</h3>
+              <p>Why cutting employee benefits backfires — and how smarter plan design strengthens care access, employee trust, and measurable workforce retention.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== 5 HERO PROPOSALS ==================== -->
+    <div class="frame-label">
+      <h2 id="hero-caption">Hero Proposal 1 — Editorial Magazine Split</h2>
+      <span>Clean nav (no CG badge, no duplicate CTA) &middot; No jagged cutout &middot; All data above the fold</span>
+    </div>
+
+    <div class="mockup-canvas">
+      <!-- HERO 1 -->
+      <div class="variant is-active" data-variant="hero" id="hero-1">
+        <div class="h1">
+          <div class="m-nav">
+            <span class="m-nav__brand">Charles W. Gragg</span>
+            <div class="m-nav__links">
+              <span>Profile</span><span>The Book</span><span>Keynotes</span><span>Roadmap</span>
+            </div>
+          </div>
+          <div class="h1__grid">
+            <div class="h1__left">
+              <div>
+                <h1 class="h1__title">Stop Renting Your<br />Health Insurance.<br /><span>Own It.</span></h1>
+                <p class="h1__lead">
+                  Executive keynotes showing CEOs, CFOs, and HR leaders how to control corporate healthcare spend without cutting employee benefits.
+                </p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <a href="#brux-preview" class="m-btn">Book Charles to Speak <span class="m-icon-inline"><MorphIcon icon={ArrowRight} size={16} /></span></a>
+                  <a href="#sec2-wrap" class="m-btn m-btn--ghost">Explore Keynotes</a>
+                </div>
+              </div>
+              <div class="h1__proof">
+                <div><strong>45+ Years</strong><span>Self-Funded &amp; TPAs</span></div>
+                <div><strong>3&times; Bestseller</strong><span>Amazon Business Author</span></div>
+                <div><strong>Wharton &amp; AC</strong><span>CEBS &middot; REBC &middot; RHU</span></div>
+              </div>
+            </div>
+            <div class="h1__right">
+              <img src="/assets/charles-headshot.jpg" alt="Charles W. Gragg studio portrait" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO 2 -->
+      <div class="variant" data-variant="hero" id="hero-2">
+        <div class="h2">
+          <div class="m-nav">
+            <span class="m-nav__brand">Charles W. Gragg</span>
+            <div class="m-nav__links">
+              <span>Profile</span><span>The Book</span><span>Keynotes</span><span>Roadmap</span>
+            </div>
+          </div>
+          <div class="h2__body">
+            <h1 class="h2__headline">OWN YOUR <span>HEALTH PLAN.</span></h1>
+            <div class="h2__cols">
+              <div>
+                <p style="font-size:17px;line-height:1.6;color:var(--color-ink-2);margin:0 0 24px;">
+                  45+ years inside self-funded health insurance, stop-loss, and TPAs&mdash;distilled into boardroom keynotes for C-suite and HR conferences.
+                </p>
+                <a href="#brux-preview" class="m-btn">Book Charles <span class="m-icon-inline"><MorphIcon icon={ArrowRight} size={16} /></span></a>
+              </div>
+              <div class="h2__photo">
+                <img src="/assets/charles-headshot.jpg" alt="Charles W. Gragg" />
+              </div>
+              <div class="h2__ledger">
+                <div class="h2__row"><strong>45+ Years</strong><span>Self-funded health plans, TPAs &amp; captives</span></div>
+                <div class="h2__row"><strong>3&times; Amazon Bestseller</strong><span>Health Insurance, Risk &amp; HR Management</span></div>
+                <div class="h2__row"><strong>CEBS &middot; REBC &middot; RHU</strong><span>Wharton School &amp; The American College</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO 3 -->
+      <div class="variant" data-variant="hero" id="hero-3">
+        <div class="h3">
+          <div class="m-nav">
+            <span class="m-nav__brand">Charles W. Gragg</span>
+            <div class="m-nav__links">
+              <span>Profile</span><span>The Book</span><span>Keynotes</span><span>Roadmap</span>
+            </div>
+          </div>
+          <div class="h3__stage">
+            <div class="h3__media">
+              <img src="/assets/charles-headshot.jpg" alt="Charles W. Gragg" />
+            </div>
+            <div class="h3__copy">
+              <h1 class="h3__title">Healthcare Is Your<br />2nd Largest Expense.<br /><span style="color:var(--color-accent);">Run It Like an Asset.</span></h1>
+              <p class="h3__quote">
+                &ldquo;Stop renting your health insurance. Buy it, own it, and run it like any other segment of your business.&rdquo;
+              </p>
+              <a href="#brux-preview" class="m-btn">Book Charles to Speak <span class="m-icon-inline"><MorphIcon icon={ArrowRight} size={16} /></span></a>
+              <div class="h3__meta">
+                <span>45+ Years in Healthcare</span>
+                <span>3&times; Amazon Bestseller</span>
+                <span>CEBS &middot; REBC &middot; RHU</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO 4 -->
+      <div class="variant" data-variant="hero" id="hero-4">
+        <div class="h4">
+          <div class="m-nav m-nav--light">
+            <span class="m-nav__brand">Charles W. Gragg</span>
+            <div class="m-nav__links">
+              <span>Profile</span><span>The Book</span><span>Keynotes</span><span>Roadmap</span>
+            </div>
+          </div>
+          <div class="h4__grid">
+            <div>
+              <h1 class="h4__title">Stop Renting Your Health Insurance.</h1>
+              <p style="font-size:17px;line-height:1.6;color:var(--color-well-muted);max-width:500px;margin:0;">
+                Keynotes for CEOs, CFOs, HR leaders, and benefit advisors ready to cut healthcare spend without cutting employee care.
+              </p>
+              <div class="h4__stats">
+                <div><strong>45+</strong><span>Years in Healthcare</span></div>
+                <div><strong>3&times;</strong><span>Amazon Bestseller</span></div>
+                <div><strong>Wharton</strong><span>CEBS &middot; REBC &middot; RHU</span></div>
+              </div>
+              <a href="#brux-preview" class="m-btn m-btn--dark">Book Charles to Speak <span class="m-icon-inline"><MorphIcon icon={ArrowRight} size={16} /></span></a>
+            </div>
+            <div class="h4__frame">
+              <img src="/assets/charles-headshot.jpg" alt="Charles W. Gragg" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO 5 -->
+      <div class="variant" data-variant="hero" id="hero-5">
+        <div class="h5">
+          <div class="m-nav">
+            <span class="m-nav__brand">Charles W. Gragg</span>
+            <div class="m-nav__links">
+              <span>Profile</span><span>The Book</span><span>Keynotes</span><span>Roadmap</span>
+            </div>
+          </div>
+          <div class="h5__top">
+            <h1 class="h5__title">Own Your Health Plan.<br /><span style="color:var(--color-accent);">Cut Costs Without Cutting Care.</span></h1>
+            <a href="#brux-preview" class="m-btn">Book Charles to Speak <span class="m-icon-inline"><MorphIcon icon={ArrowRight} size={16} /></span></a>
+          </div>
+          <div class="h5__deck">
+            <div class="h5__photo">
+              <img src="/assets/charles-headshot.jpg" alt="Charles W. Gragg" />
+            </div>
+            <div class="h5__panel">
+              <p style="font-size:19px;line-height:1.5;color:#fff;margin:0;">
+                &ldquo;Attendees praised Charles for his clarity, depth of knowledge, and the real-world strategies he provided.&rdquo;
+                <span style="display:block;font-size:13px;color:var(--color-accent);margin-top:8px;">&mdash; Ronnell Nolan, President &amp; CEO, Health Agents for America (HAFA)</span>
+              </p>
+              <div class="h5__metrics">
+                <div><strong style="font-size:22px;display:block;">45+ Years</strong><span style="font-size:12.5px;color:var(--color-muted);">Self-Funded &amp; TPAs</span></div>
+                <div><strong style="font-size:22px;display:block;">3&times; Bestseller</strong><span style="font-size:12.5px;color:var(--color-muted);">Health, Risk &amp; HR</span></div>
+                <div><strong style="font-size:22px;display:block;">CEBS &middot; REBC</strong><span style="font-size:12.5px;color:var(--color-muted);">Wharton &amp; American College</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5 SECTION-2 PROPOSALS ==================== -->
+    <div class="frame-label" id="sec2-wrap">
+      <h2 id="sec2-caption">Section 2 Proposal A — Editorial Photo Spread + Hairline Rows</h2>
+      <span>Zero AI boxy cards &middot; Optically centered Lucide icons with hover feedback &middot; Scannable in 5s</span>
+    </div>
+
+    <div class="mockup-canvas">
+      <!-- SEC 2A -->
+      <div class="variant is-active" data-variant="sec2" id="sec2-1">
+        <div class="s2-wrap">
+          <div class="s2a">
+            <div class="s2a__photo">
+              <img src="/assets/charles-casual.jpg" alt="Charles W. Gragg" />
+            </div>
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:38px;line-height:1.06;margin:0 0 12px;">Built for rooms where healthcare is a boardroom number.</h2>
+              <p style="color:var(--color-well-muted);font-size:16px;margin:0;">Not motivational theory&mdash;45 years operating inside self-funded plans, stop-loss, and TPAs.</p>
+              <div class="s2a__rows">
+                <div class="s2a__row">
+                  <span class="s2-lucide"><MorphIcon icon={Award} size={22} strokeWidth={1.7} /></span>
+                  <div><strong>45+ Years Industry Leadership</strong><div style="font-size:13.5px;color:var(--color-well-muted);">Self-funded plans, TPAs, stop-loss &amp; captives</div></div>
+                </div>
+                <div class="s2a__row">
+                  <span class="s2-lucide"><MorphIcon icon={BookOpen} size={22} strokeWidth={1.7} /></span>
+                  <div><strong>3&times; Amazon Bestselling Author</strong><div style="font-size:13.5px;color:var(--color-well-muted);">Health Insurance, Risk Management &amp; HR</div></div>
+                </div>
+                <div class="s2a__row">
+                  <span class="s2-lucide"><MorphIcon icon={GraduationCap} size={22} strokeWidth={1.7} /></span>
+                  <div><strong>Wharton &amp; American College</strong><div style="font-size:13.5px;color:var(--color-well-muted);">CEBS, REBC &amp; RHU &middot; B.S. Univ. of Tennessee</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEC 2B -->
+      <div class="variant" data-variant="sec2" id="sec2-2">
+        <div class="s2-wrap">
+          <div class="s2b">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:38px;line-height:1.06;margin:0;">Who books Charles&mdash;and what their room walks away with.</h2>
+              <div class="s2b__tabs">
+                <button class="s2b__tab is-active" data-icp="0"><MorphIcon icon={Building2} size={16} /> CEOs &amp; CFOs</button>
+                <button class="s2b__tab" data-icp="1"><MorphIcon icon={Users} size={16} /> HR &amp; CHROs</button>
+                <button class="s2b__tab" data-icp="2"><MorphIcon icon={Handshake} size={16} /> Advisors &amp; Brokers</button>
+                <button class="s2b__tab" data-icp="3"><MorphIcon icon={ShieldCheck} size={16} /> TPAs &amp; Captives</button>
+              </div>
+              <div class="s2b__panel" id="s2b-panel">
+                <strong style="font-size:20px;display:block;margin-bottom:8px;">Turn healthcare from an uncontrollable renewal into an owned business unit.</strong>
+                <p style="margin:0;color:var(--color-well-muted);font-size:15px;">Actionable balance-sheet blueprint for cutting corporate health spend without cutting employee benefits.</p>
+              </div>
+            </div>
+            <div class="s2a__photo">
+              <img src="/assets/charles-casual.jpg" alt="Charles W. Gragg" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEC 2C -->
+      <div class="variant" data-variant="sec2" id="sec2-3">
+        <div class="s2-wrap">
+          <div class="s2c__ledger">
+            <div class="s2c__cell"><div class="s2c__big">45+</div><div style="color:var(--color-well-muted);">Years across self-funded plans, TPAs &amp; stop-loss</div></div>
+            <div class="s2c__cell"><div class="s2c__big">3&times;</div><div style="color:var(--color-well-muted);">Amazon Bestseller in Health, Risk &amp; HR</div></div>
+            <div class="s2c__cell"><div class="s2c__big">CEBS</div><div style="color:var(--color-well-muted);">REBC &amp; RHU &middot; Wharton &amp; American College</div></div>
+          </div>
+          <div class="s2c__split">
+            <div class="s2a__photo">
+              <img src="/assets/charles-casual.jpg" alt="Charles W. Gragg" />
+            </div>
+            <div>
+              <span class="s2-lucide" style="margin-bottom:14px;"><MorphIcon icon={Quote} size={28} strokeWidth={1.6} /></span>
+              <p style="font-family:var(--font-display);font-size:28px;line-height:1.25;margin:0 0 18px;">
+                &ldquo;Many called it the most informative and practical workshop they have attended. Attendees praised Charles for his clarity and real-world strategies.&rdquo;
+              </p>
+              <strong>Ronnell Nolan</strong> &mdash; <span style="color:var(--color-well-muted);">President &amp; CEO, Health Agents for America (HAFA)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEC 2D -->
+      <div class="variant" data-variant="sec2" id="sec2-4">
+        <div class="s2-wrap">
+          <div class="s2d__band">
+            <img src="/assets/charles-casual.jpg" alt="Charles W. Gragg" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="s2d__right">
+              <div>
+                <h2 style="font-family:var(--font-display);font-size:34px;line-height:1.08;margin:0;">Four rooms where Charles delivers immediate ROI.</h2>
+                <ul class="s2d__list">
+                  <li><span>C-Suite &amp; CFO Conferences</span><MorphIcon icon={ArrowRight} size={16} /></li>
+                  <li><span>HR &amp; Employee Benefits Summits</span><MorphIcon icon={ArrowRight} size={16} /></li>
+                  <li><span>Benefit Advisor &amp; Broker Associations</span><MorphIcon icon={ArrowRight} size={16} /></li>
+                  <li><span>TPA &amp; Captive Insurance Forums</span><MorphIcon icon={ArrowRight} size={16} /></li>
+                </ul>
+              </div>
+              <div style="display:flex;gap:20px;font-size:13px;color:var(--color-accent);">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><MorphIcon icon={Mic} size={15} /> Keynotes</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;"><MorphIcon icon={Briefcase} size={15} /> Briefings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEC 2E -->
+      <div class="variant" data-variant="sec2" id="sec2-5">
+        <div class="s2-wrap">
+          <div class="s2e">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:36px;line-height:1.06;margin:0 0 28px;">Four decades of proof, zero fluff.</h2>
+              <div class="s2e__track">
+                <div class="s2e__item"><span class="s2e__dot"></span><strong>Wharton &amp; The American College</strong><div style="font-size:14px;color:var(--color-well-muted);">CEBS, REBC &amp; RHU industry designations + Univ. of Tennessee B.S.</div></div>
+                <div class="s2e__item"><span class="s2e__dot"></span><strong>45+ Years in Self-Funded Healthcare</strong><div style="font-size:14px;color:var(--color-well-muted);">Executive leadership in TPAs, stop-loss &amp; captive cost containment.</div></div>
+                <div class="s2e__item"><span class="s2e__dot"></span><strong>3&times; Amazon Bestselling Author</strong><div style="font-size:14px;color:var(--color-well-muted);">Get Off The Hamster-Wheel &mdash; Health, Risk &amp; HR Management.</div></div>
+              </div>
+            </div>
+            <div>
+              <div class="s2a__photo" style="margin-bottom:20px;">
+                <img src="/assets/charles-casual.jpg" alt="Charles W. Gragg" />
+              </div>
+              <div style="font-size:14.5px;color:var(--color-well-muted);">
+                &ldquo;Most informative and practical workshop they have attended.&rdquo; &mdash; <strong>Ronnell Nolan, CEO, HAFA</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BRUX LOGO LOADER PREVIEW ==================== -->
+    <div class="frame-label" id="brux-preview">
+      <h2>Brux Chapter Interlude — Exact Draw &rarr; Fill &rarr; Hold &rarr; Reset (5600ms)</h2>
+      <span>Traced from your uploaded BRUX logo &middot; Placed between Charles&rsquo;s Keynotes and Brux&rsquo;s Concept Draft section</span>
+    </div>
+
+    <div class="mockup-canvas">
+      <section class="brux-loader" id="brux-loader-section" aria-label="Brux agency logo animation">
+        <svg
+          class="brux-loader__svg"
+          id="brux-loader-svg"
+          viewBox={`0 0 ${bruxLogo.width} ${bruxLogo.height}`}
+          role="img"
+          aria-label="BRUX logo"
+        >
+          <g id="brux-master-group">
+            <g id="brux-outline-group" fill="none" stroke="#f5edde" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+              {bruxPaths.map((p, idx) => (
+                <path class="brux-stroke-path" data-delay={bruxDelays[idx] ?? idx * 60} d={p.d} />
+              ))}
+            </g>
+            <g id="brux-fill-group" opacity="0">
+              <image href="/assets/brux-logo.png" x="0" y="0" width={bruxLogo.width} height={bruxLogo.height} />
+            </g>
+          </g>
+        </svg>
+
+        <div class="brux-loader__controls">
+          <button type="button" class="brux-ctrl" id="brux-toggle-btn" aria-pressed="false">
+            <span id="brux-toggle-label">Pause</span>
+          </button>
+          <button type="button" class="brux-ctrl" id="brux-replay-btn">
+            <MorphIcon icon={RotateCcw} size={13} />
+            <span>Replay</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Tab switching for Keynote, Hero & Section 2 proposals
+      const captions = {
+        'kn-1': 'Keynote Proposal K1 — Interactive Editorial Accordion Index',
+        'kn-2': 'Keynote Proposal K2 — MasterClass Split Stage Viewer',
+        'kn-3': 'Keynote Proposal K3 — Open Architectural Columns (Zero Cards)',
+        'kn-4': 'Keynote Proposal K4 — Full-Width Alternating Editorial Strips',
+        'kn-5': 'Keynote Proposal K5 — Dark Cinema Stage Deck',
+        'kn-6': 'Keynote Proposal K6 — Flagship + 2 Supporting Editorial Layout',
+        'hero-1': 'Hero Proposal 1 — Editorial Magazine Split',
+        'hero-2': 'Hero Proposal 2 — Economist / WSJ Masthead',
+        'hero-3': 'Hero Proposal 3 — Cinema Dark Bleed (Portrait Left)',
+        'hero-4': 'Hero Proposal 4 — Swiss Architectural Light Hero',
+        'hero-5': 'Hero Proposal 5 — Dual-Band Executive Poster',
+        'sec2-1': 'Section 2 Proposal A — Editorial Photo Spread + Hairline Rows',
+        'sec2-2': 'Section 2 Proposal B — Interactive Audience Switcher',
+        'sec2-3': 'Section 2 Proposal C — Swiss Typographic Ledger (Zero Cards)',
+        'sec2-4': 'Section 2 Proposal D — Dark Contrast Feature Band',
+        'sec2-5': 'Section 2 Proposal E — Visual Milestone Track + Portrait'
+      };
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-group');
+          const target = btn.getAttribute('data-target');
+          document.querySelectorAll(`.tab-btn[data-group="${group}"]`).forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.querySelectorAll(`.variant[data-variant="${group}"]`).forEach((v) => v.classList.remove('is-active'));
+          const el = target ? document.getElementById(target) : null;
+          if (el) el.classList.add('is-active');
+          const capId = group === 'keynotes' ? 'keynotes-caption' : group === 'hero' ? 'hero-caption' : 'sec2-caption';
+          const cap = document.getElementById(capId);
+          if (cap && target && captions[target]) cap.textContent = captions[target];
+        });
+      });
+
+      // K1 Interactive Accordion
+      document.querySelectorAll('.k1__trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const row = trigger.closest('.k1__row');
+          if (!row) return;
+          const wasOpen = row.classList.contains('is-open');
+          document.querySelectorAll('.k1__row').forEach((r) => {
+            r.classList.remove('is-open');
+            r.querySelector('.k1__trigger')?.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            row.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // K2 Interactive Split Stage Viewer
+      const k2Data = [
+        {
+          time: '45–60 min Keynote + Executive Q&A',
+          aud: 'CEOs & CFOs',
+          title: 'Own Your Health Plan',
+          desc: 'How mid-market and enterprise leaders stop accepting annual double-digit renewals as inevitable — and treat corporate healthcare as a controllable, owned business unit.',
+          points: [
+            'Why passive renewal negotiation locks in structural overspending',
+            'How fiduciary plan ownership restores board-level cost visibility',
+            'First 90-day governance actions for executive finance teams'
+          ]
+        },
+        {
+          time: 'Keynote or Executive Workshop',
+          aud: 'Finance & Benefits Advisors',
+          title: 'Self-Funded Cost Control',
+          desc: 'Plain-English blueprint for moving from opaque fully-insured contracts into transparent self-funded, captive, and TPA-managed plan designs without blind risk.',
+          points: [
+            'Demystifying stop-loss protection and captive pooling structures',
+            'Spotting hidden PBM and network markups inside current spend',
+            'Aligning advisors, TPAs, and C-suite incentives around savings'
+          ]
+        },
+        {
+          time: '45–60 min Keynote + Q&A',
+          aud: 'HR & People Leaders',
+          title: 'Retention Through Benefits',
+          desc: 'Why cutting employee benefits backfires — and how smarter plan design delivers stronger care access, lower out-of-pocket friction, and measurable retention gains.',
+          points: [
+            'Turning health benefits from a compliance cost into a talent asset',
+            'Improving care navigation so employees actually use quality care',
+            'Communicating benefit value clearly across every workforce tier'
+          ]
+        }
+      ];
+
+      document.querySelectorAll('.k2__item').forEach((item) => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.k2__item').forEach((b) => b.classList.remove('is-active'));
+          item.classList.add('is-active');
+          const d = k2Data[Number(item.getAttribute('data-k2-idx') || 0)];
+          const stage = document.getElementById('k2-stage');
+          if (stage && d) {
+            stage.innerHTML = `<div><div class="k2__stage-meta"><span>${d.time}</span><span>${d.aud}</span></div><h3 class="k2__stage-title">${d.title}</h3><p class="k2__stage-desc">${d.desc}</p><ul class="k2__stage-list">${d.points.map((p) => `<li><span style="color:var(--color-accent);font-weight:700;">&#10003;</span><span>${p}</span></li>`).join('')}</ul></div>`;
+          }
+        });
+      });
+
+      // Interactive ICP switcher in Section 2B
+      const icpCopy = [
+        ['Turn healthcare from an uncontrollable renewal into an owned business unit.', 'Actionable balance-sheet blueprint for cutting corporate health spend without cutting employee benefits.'],
+        ['Make your health plan a measurable talent-retention advantage.', 'How network design and clear access eliminate employee confusion and elevate care quality.'],
+        ['Elevate from transactional broker to trusted fiduciary strategist.', 'Practical frameworks advisors use to lock in long-term client loyalty and real savings.'],
+        ['Align employers on high-performance self-funded & captive architecture.', 'Bridge the gap between TPA execution, stop-loss protection, and C-suite buy-in.']
+      ];
+
+      document.querySelectorAll('.s2b__tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.s2b__tab').forEach((b) => b.classList.remove('is-active'));
+          t.classList.add('is-active');
+          const idx = Number(t.getAttribute('data-icp') || 0);
+          const panel = document.getElementById('s2b-panel');
+          if (panel && icpCopy[idx]) {
+            panel.innerHTML = `<strong style="font-size:20px;display:block;margin-bottom:8px;">${icpCopy[idx][0]}</strong><p style="margin:0;color:var(--color-well-muted);font-size:15px;">${icpCopy[idx][1]}</p>`;
+          }
+        });
+      });
+
+      // BRUX Logo Loader Controller (Exact 5600ms Draw -> Fill -> Hold -> Reset)
+      const section = document.getElementById('brux-loader-section');
+      const masterGroup = document.getElementById('brux-master-group');
+      const outlineGroup = document.getElementById('brux-outline-group');
+      const fillGroup = document.getElementById('brux-fill-group');
+      const toggleBtn = document.getElementById('brux-toggle-btn');
+      const toggleLabel = document.getElementById('brux-toggle-label');
+      const replayBtn = document.getElementById('brux-replay-btn');
+      const strokePaths = Array.from(document.querySelectorAll('.brux-stroke-path')).map((el) => {
+        const len = el.getTotalLength();
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+        return { el, len, delay: Number(el.getAttribute('data-delay') || 0) };
+      });
+
+      const CYCLE = 5600;
+      const DRAW_DUR = 2650;
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const ease = (v) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(v));
+
+      let elapsed = 0;
+      let lastTs = null;
+      let userPaused = false;
+      let inView = true;
+      let rafId = 0;
+      const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function renderStaticFilled() {
+        if (masterGroup) masterGroup.style.opacity = '1';
+        if (outlineGroup) outlineGroup.style.opacity = '0';
+        if (fillGroup) fillGroup.style.opacity = '1';
+        if (toggleBtn) toggleBtn.disabled = true;
+        if (replayBtn) replayBtn.disabled = true;
+      }
+
+      function renderAt(t) {
+        const ms = t % CYCLE;
+        strokePaths.forEach(({ el, len, delay }) => {
+          const p = ease((ms - delay) / DRAW_DUR);
+          el.style.strokeDashoffset = `${len * (1 - p)}`;
+        });
+
+        const fillP = ease((ms - 3100) / 700);
+        if (outlineGroup) outlineGroup.style.opacity = `${1 - fillP}`;
+        if (fillGroup) fillGroup.style.opacity = `${fillP}`;
+
+        const fadeOutP = ms >= 5000 ? ease((ms - 5000) / 600) : 0;
+        if (masterGroup) masterGroup.style.opacity = `${1 - fadeOutP}`;
+      }
+
+      function tick(ts) {
+        if (reducedQuery.matches) {
+          renderStaticFilled();
+          return;
+        }
+        if (lastTs !== null && !userPaused && inView && !document.hidden) {
+          elapsed = (elapsed + (ts - lastTs)) % CYCLE;
+          renderAt(elapsed);
+        }
+        lastTs = ts;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (reducedQuery.matches) {
+        renderStaticFilled();
+      } else {
+        renderAt(0);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      toggleBtn?.addEventListener('click', () => {
+        userPaused = !userPaused;
+        toggleBtn.setAttribute('aria-pressed', String(userPaused));
+        if (toggleLabel) toggleLabel.textContent = userPaused ? 'Play' : 'Pause';
+      });
+
+      replayBtn?.addEventListener('click', () => {
+        elapsed = 0;
+        userPaused = false;
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'false');
+        if (toggleLabel) toggleLabel.textContent = 'Pause';
+        renderAt(0);
+      });
+
+      if (section && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+        }).observe(section);
+      }
+    </script>
+  </body>
+</html>

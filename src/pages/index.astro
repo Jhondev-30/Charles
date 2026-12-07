@@ -1,0 +1,677 @@
+---
+import Layout from '../layouts/Layout.astro';
+import bruxLogo from '../data/brux-logo-paths.json';
+import MorphIcon from 'morphicons/astro';
+import lucide from 'lucide';
+
+const {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Calendar,
+  Camera,
+  CheckCircle2,
+  Compass,
+  ExternalLink,
+  FileCheck,
+  FileText,
+  Film,
+  Globe,
+  GraduationCap,
+  Handshake,
+  HeartHandshake,
+  HeartPulse,
+  LayoutTemplate,
+  Mic,
+  Palette,
+  Quote,
+  ShieldCheck,
+  SlidersHorizontal,
+  TrendingUp,
+  Users,
+  Video,
+  Layers
+} = lucide;
+
+const bruxPaths = bruxLogo.paths;
+const bruxDelays = [0, 0.04, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24];
+---
+
+<Layout>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Floating Smoked-Glass Pill Navigation (Dusk) -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__bar">
+      <a href="#hero" class="brand-lockup" aria-label="Charles Gragg Home">
+        <span class="brand-lockup__name">Charles Gragg</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#profile" class="nav-link">Profile</a>
+        <a href="#book-diorama" class="nav-link">The Book</a>
+        <a href="#keynotes" class="nav-link">Keynotes</a>
+        <a href="#about-draft" class="nav-link">This Draft</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#closing" class="btn btn--primary btn--compact">
+          <span>Book Charles</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span id="menu-morph-slot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu__inner">
+        <a href="#profile" class="mobile-menu__link">Profile</a>
+        <a href="#book-diorama" class="mobile-menu__link">The Book</a>
+        <a href="#keynotes" class="mobile-menu__link">Keynotes</a>
+        <a href="#about-draft" class="mobile-menu__link">About This Draft</a>
+        <a href="#roadmap" class="mobile-menu__link">Roadmap</a>
+        <a href="#closing" class="btn btn--primary mobile-menu__cta">Book Charles to Speak</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. CINEMA BLEED HERO (Portrait Left Seamless Blend + Executive Statement Right) -->
+    <section class="hero" id="hero">
+      <div class="hero__radial" aria-hidden="true"></div>
+
+      <div class="hero__cinema">
+        <div class="hero__cinema-media" data-hero-enter>
+          <img
+            src="/assets/charles-headshot.jpg"
+            alt="Charles W. Gragg, executive healthcare keynote speaker"
+            width="720"
+            height="1082"
+            fetchpriority="high"
+            class="hero__cinema-img"
+          />
+          <div class="hero__cinema-blend" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero__cinema-copy" data-hero-enter>
+          <h1 class="hero__cinema-title">
+            Healthcare Is Your<br />2nd Largest Expense.<br /><span>Run It Like an Asset.</span>
+          </h1>
+          <blockquote class="hero__cinema-quote">
+            Stop renting your health insurance. Buy it, own it, and run it like any other segment of your business.
+          </blockquote>
+          <div class="hero__cta-cluster">
+            <a href="#closing" class="btn btn--primary">
+              <span>Book Charles to Speak</span>
+              <span class="morph-slot" data-morph-from="arrow-right" data-morph-to="calendar" aria-hidden="true">
+                <MorphIcon icon={ArrowRight} size={16} strokeWidth={2} />
+              </span>
+            </a>
+            <a href="#keynotes" class="btn btn--quiet-dark">Keynote Topics</a>
+          </div>
+          <div class="hero__cinema-meta">
+            <span>Charles W. Gragg, CEBS &middot; REBC &middot; RHU</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXECUTIVE AUTHORITY (Row 1: Photo Left + Hairline Rows Right · Row 2: Testimonial Left + Ronnell Nolan Right) -->
+    <section class="section section--well" id="profile">
+      <div class="wrap">
+        <!-- Row 1: Editorial Photo Spread + 3 Hairline Rows -->
+        <div class="authority-spread">
+          <div class="authority-spread__photo">
+            <img
+              src="/assets/charles-casual.jpg"
+              alt="Charles W. Gragg executive portrait"
+              width="750"
+              height="600"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="authority-spread__content">
+            <h2 class="section-title">Built for rooms where healthcare is a boardroom number.</h2>
+            <p class="authority-spread__lead">
+              Not motivational theory: 45+ years operating inside self-funded plans, stop-loss, and third-party administration.
+            </p>
+
+            <div class="authority-rows">
+              <div class="authority-row">
+                <span class="authority-row__icon"><MorphIcon icon={Award} size={22} strokeWidth={1.7} /></span>
+                <div>
+                  <strong>45+ Years Industry Leadership</strong>
+                  <span>Self-funded plans, TPAs, stop-loss &amp; captive cost containment</span>
+                </div>
+              </div>
+              <div class="authority-row">
+                <span class="authority-row__icon"><MorphIcon icon={BookOpen} size={22} strokeWidth={1.7} /></span>
+                <div>
+                  <strong>3&times; Amazon Bestselling Author</strong>
+                  <span>Health Insurance, Risk Management &amp; HR Professional Management</span>
+                </div>
+              </div>
+              <div class="authority-row">
+                <span class="authority-row__icon"><MorphIcon icon={GraduationCap} size={22} strokeWidth={1.7} /></span>
+                <div>
+                  <strong>Wharton &amp; The American College</strong>
+                  <span>CEBS, REBC &amp; RHU designations + B.S. Univ. of Tennessee</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Alternating Editorial Testimonial (Quote Left, Ronnell Nolan Portrait Right) -->
+        <div class="testimonial-spread">
+          <div class="testimonial-spread__quote-col">
+            <span class="testimonial-spread__mark testimonial-spread__mark--open" aria-hidden="true">
+              <MorphIcon icon={Quote} size={34} strokeWidth={1.5} />
+            </span>
+
+            <p class="testimonial-spread__text">
+              The consensus feedback from agents across the country was overwhelmingly positive, with many calling it the most informative and practical workshop they have attended. Attendees praised Charles for his clarity, depth of knowledge, and the real-world strategies he provided.
+            </p>
+
+            <span class="testimonial-spread__mark testimonial-spread__mark--close" aria-hidden="true">
+              <MorphIcon icon={Quote} size={34} strokeWidth={1.5} />
+            </span>
+
+            <div class="testimonial-spread__author">
+              <strong>B. Ronnell Nolan</strong>
+              <span>President &amp; CEO, Health Agents for America (HAFA)</span>
+            </div>
+          </div>
+
+          <div class="testimonial-spread__photo-col">
+            <img
+              src="/assets/ronnell-nolan-portrait.jpg"
+              alt="B. Ronnell Nolan, President and CEO of Health Agents for America"
+              width="640"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPANDING-SLATE 3D SCROLL BOOK DIORAMA (Flicker-Free, Clean, Sticky Parallax) -->
+    <section class="book-diorama" id="book-diorama" aria-label="3D Bestselling Book Showcase">
+      <div class="book-diorama__portal" id="book-portal">
+        <div class="book-diorama__sticky">
+          <div class="book-diorama__glow" aria-hidden="true"></div>
+          <div class="book-diorama__stage" id="book-stage" aria-hidden="true"></div>
+
+          <div class="book-diorama__fallback" id="book-fallback" hidden>
+            <img
+              src="/assets/book-cover.jpg"
+              alt="Get Off The Hamster-Wheel hardcover book by Charles W. Gragg"
+              width="993"
+              height="1500"
+            />
+          </div>
+
+          <div class="wrap book-diorama__hud">
+            <div class="book-diorama__middle">
+              <div class="book-diorama__left">
+                <div class="book-beat is-active" data-book-beat="0">
+                  <h2 class="book-beat__title">Get Off The <span class="text-gold">Hamster-Wheel.</span></h2>
+                  <p class="book-beat__copy">
+                    An Employer&rsquo;s Guide to Controlling His 2nd Largest Operating Expense: turning passive renewals into an owned corporate asset.
+                  </p>
+                </div>
+
+                <div class="book-beat" data-book-beat="1">
+                  <h2 class="book-beat__title">Built for the <span class="text-gold">Boardroom.</span></h2>
+                  <p class="book-beat__copy">
+                    45+ years of TPA, stop-loss, and captive strategy distilled into plain-English decisions CEOs and CFOs can execute without cutting care.
+                  </p>
+                </div>
+
+                <div class="book-beat" data-book-beat="2">
+                  <h2 class="book-beat__title">Read By Leaders <span class="text-gold">Nationwide.</span></h2>
+                  <p class="book-beat__copy">
+                    A practical, step-by-step roadmap for CEOs, CFOs, HR leaders, and advisors ready to get off the annual insurance renewal hamster-wheel for good.
+                  </p>
+                </div>
+              </div>
+
+              <div class="book-diorama__right">
+                <div class="glass book-spec-card">
+                  <div class="book-spec-card__header">
+                    <span class="book-spec-card__num num">3&times;</span>
+                    <div>
+                      <strong class="book-spec-card__heading">Amazon Bestseller</strong>
+                      <span class="book-spec-card__sub">Ranked in 3 executive categories</span>
+                    </div>
+                  </div>
+                  <ul class="book-spec-card__list">
+                    <li>
+                      <span class="book-spec-card__icon"><MorphIcon icon={HeartPulse} size={16} strokeWidth={1.8} /></span>
+                      <strong>Health Insurance</strong>
+                    </li>
+                    <li>
+                      <span class="book-spec-card__icon"><MorphIcon icon={ShieldCheck} size={16} strokeWidth={1.8} /></span>
+                      <strong>Risk Management</strong>
+                    </li>
+                    <li>
+                      <span class="book-spec-card__icon"><MorphIcon icon={Users} size={16} strokeWidth={1.8} /></span>
+                      <strong>HR Professional Management</strong>
+                    </li>
+                  </ul>
+                  <a
+                    href="https://www.amazon.com/Get-Off-Hamster-Wheel-Employers-Controlling-ebook/dp/B0F1FB3XGQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--primary book-spec-card__btn"
+                  >
+                    <MorphIcon icon={BookOpen} size={16} strokeWidth={1.9} />
+                    <span>View Book on Amazon</span>
+                    <span class="morph-slot" data-morph-from="arrow-right" data-morph-to="arrow-up-right" aria-hidden="true">
+                      <MorphIcon icon={ArrowRight} size={16} strokeWidth={2} />
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREE SIGNATURE KEYNOTES (Pure K4 Open Editorial Strips — Zero Boxed Cards) -->
+    <section class="section section--keynotes" id="keynotes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Three signature keynotes for executive rooms.</h2>
+          <p class="section-lead">
+            Tailored to each audience so decision-makers walk out with a concrete playbook.
+          </p>
+        </div>
+
+        <div class="k4-strips">
+          <!-- Keynote 1 -->
+          <article class="k4-strip">
+            <div class="k4-strip__left">
+              <h3 class="k4-strip__title">Own Your Health Plan</h3>
+              <svg class="k4-strip__glyph" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+                <rect x="2" y="18" width="10" height="12" rx="2.5" fill="currentColor" opacity="0.24" />
+                <rect x="16" y="12" width="10" height="18" rx="2.5" fill="currentColor" opacity="0.52" />
+                <rect x="30" y="4" width="10" height="26" rx="2.5" fill="currentColor" />
+                <path d="M45 16L52 9M52 9H46.5M52 9V14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="k4-strip__right">
+              <p class="k4-strip__desc">
+                Stop accepting annual double-digit renewals as a cost of doing business. Charles lays out the executive mindset shift required to govern corporate healthcare like any other core business unit.
+              </p>
+              <div class="k4-strip__audience">
+                <MorphIcon icon={Building2} size={15} strokeWidth={1.9} />
+                <span>For CEOs, Founders &amp; CFOs</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Keynote 2 -->
+          <article class="k4-strip">
+            <div class="k4-strip__left">
+              <h3 class="k4-strip__title">Self-Funded Cost Control</h3>
+              <svg class="k4-strip__glyph" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="10" height="26" rx="2.5" fill="currentColor" opacity="0.24" />
+                <rect x="16" y="12" width="10" height="18" rx="2.5" fill="currentColor" opacity="0.52" />
+                <rect x="30" y="18" width="10" height="12" rx="2.5" fill="currentColor" />
+                <path d="M45 14L52 21M52 21H46.5M52 21V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="k4-strip__right">
+              <p class="k4-strip__desc">
+                A plain-English blueprint for moving from opaque fully-insured contracts into transparent self-funded, captive, and TPA-managed plan designs with disciplined stop-loss protection.
+              </p>
+              <div class="k4-strip__audience">
+                <MorphIcon icon={Briefcase} size={15} strokeWidth={1.9} />
+                <span>For Finance, Risk &amp; Benefits Advisors</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Keynote 3 -->
+          <article class="k4-strip">
+            <div class="k4-strip__left">
+              <h3 class="k4-strip__title">Retention Through Benefits</h3>
+              <svg class="k4-strip__glyph" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+                <rect x="2" y="6" width="38" height="6" rx="3" fill="currentColor" opacity="0.28" />
+                <rect x="2" y="15" width="46" height="6" rx="3" fill="currentColor" opacity="0.58" />
+                <rect x="2" y="24" width="52" height="6" rx="3" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="k4-strip__right">
+              <p class="k4-strip__desc">
+                Why cutting coverage backfires, and how smarter network and benefit architecture lowers company spend while giving employees clearer access to better care.
+              </p>
+              <div class="k4-strip__audience">
+                <MorphIcon icon={HeartHandshake} size={15} strokeWidth={1.9} />
+                <span>For CHROs, HR &amp; People Leaders</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. SCROLL-DRIVEN BRUX LOGO INTERLUDE (Reads: "More keynotes with [BRUX]") -->
+    <section class="brux-interlude" id="brux-interlude" aria-label="More Keynotes with Brux">
+      <div class="brux-interlude__portal" id="brux-portal">
+        <div class="brux-interlude__sticky">
+          <div class="brux-interlude__ambient" aria-hidden="true"></div>
+          <div class="wrap brux-interlude__inner">
+            <p class="brux-interlude__caption" id="brux-scroll-caption">
+              More keynotes with
+            </p>
+            <svg
+              class="brux-interlude__svg"
+              id="brux-scroll-svg"
+              viewBox={`0 0 ${bruxLogo.width} ${bruxLogo.height}`}
+              role="img"
+              aria-label="BRUX logo"
+            >
+              <g id="brux-scroll-outline" fill="none" stroke="#f5edde" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                {bruxPaths.map((p, idx) => (
+                  <path class="brux-scroll-path" data-delay={bruxDelays[idx] ?? idx * 0.03} d={p.d} />
+                ))}
+              </g>
+              <g id="brux-scroll-fill" opacity="0">
+                <image href="/assets/brux-logo.png" x="0" y="0" width={bruxLogo.width} height={bruxLogo.height} />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VISUAL CONCEPT EXPLAINER (Clean Editorial Rows — No Top-Left Icon Boxes, No Duplication with Tree) -->
+    <section class="section section--dark-brux" id="about-draft">
+      <div class="wrap">
+        <div class="brux-intro-head">
+          <div>
+            <h2 class="section-title">Why Brux built this concept draft first.</h2>
+            <p class="brux-intro-sub">
+              A complimentary preview so you can judge our standard of work with your own eyes, with zero obligation.
+            </p>
+          </div>
+          <a href="https://www.brux.site" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <span>See Finished Brux Sites</span>
+            <span class="morph-slot" data-morph-from="arrow-right" data-morph-to="arrow-up-right" aria-hidden="true">
+              <MorphIcon icon={ArrowRight} size={16} strokeWidth={2} />
+            </span>
+          </a>
+        </div>
+
+        <div class="brux-showcase-grid">
+          <!-- Card 1: Your Brand & Palette -->
+          <article class="brux-showcase-card">
+            <div class="brux-mini brux-mini--brand" aria-hidden="true">
+              <div class="brux-swatches">
+                <span class="brux-swatch" style="background:#0d131f;"><i>Dusk</i></span>
+                <span class="brux-swatch" style="background:#5c9ce6;"><i>Steel</i></span>
+                <span class="brux-swatch" style="background:#f5f2eb;color:#111;"><i>Bone</i></span>
+              </div>
+              <div class="brux-type-sample">
+                <strong>Aa</strong>
+                <span>100% Customizable Colors &amp; Typography</span>
+              </div>
+            </div>
+            <div class="brux-showcase-card__body">
+              <h3>Your Brand &amp; Palette</h3>
+              <p>Everything in this draft is fully customizable. We tailor the final colors, fonts, logo direction, and layout to match your exact preferences, never locked to a template.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Dedicated Subpages & Stage Clips -->
+          <article class="brux-showcase-card">
+            <div class="brux-mini brux-mini--video" aria-hidden="true">
+              <div class="brux-reel-frame">
+                <span class="brux-reel-badge">Keynote Reel &middot; 02:15</span>
+                <span class="brux-reel-play"><MorphIcon icon={Video} size={18} strokeWidth={1.8} /></span>
+                <div class="brux-reel-bar"><span></span></div>
+              </div>
+              <div class="brux-subpage-pills">
+                <span>/keynotes</span><span>/about</span><span>/media</span>
+              </div>
+            </div>
+            <div class="brux-showcase-card__body">
+              <h3>Subpages &amp; Stage Clips</h3>
+              <p>Dedicated pages for your bio, keynote topics, and embedded demo reel so event committees see your stage presence in seconds.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Downloadable Speaker One-Sheet -->
+          <article class="brux-showcase-card">
+            <div class="brux-mini brux-mini--sheet" aria-hidden="true">
+              <div class="brux-sheet-doc">
+                <div class="brux-sheet-doc__top">
+                  <strong>Charles W. Gragg</strong>
+                  <span>PDF &middot; 1 Page</span>
+                </div>
+                <div class="brux-sheet-lines">
+                  <span style="width:92%;"></span>
+                  <span style="width:76%;"></span>
+                  <span style="width:84%;"></span>
+                </div>
+                <div class="brux-sheet-foot">
+                  <MorphIcon icon={FileText} size={13} />
+                  <span>Ready for Committee Sharing</span>
+                </div>
+              </div>
+            </div>
+            <div class="brux-showcase-card__body">
+              <h3>Speaker One-Sheet</h3>
+              <p>A polished, downloadable PDF one-sheet with your bio, keynote takeaways, and testimonials that planners can forward to their board.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Direct Booking & Calendar Flow -->
+          <article class="brux-showcase-card">
+            <div class="brux-mini brux-mini--calendar" aria-hidden="true">
+              <div class="brux-cal-box">
+                <div class="brux-cal-head">
+                  <MorphIcon icon={Calendar} size={14} />
+                  <span>Book Keynote Call</span>
+                </div>
+                <div class="brux-cal-slots">
+                  <span>Tue 10:00</span>
+                  <span class="is-picked">Wed 2:30</span>
+                  <span>Thu 11:00</span>
+                </div>
+              </div>
+            </div>
+            <div class="brux-showcase-card__body">
+              <h3>Direct Booking &amp; Search</h3>
+              <p>Frictionless calendar booking, clean inquiry flow, and search visibility built around your LinkedIn and keynote authority.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ANIMATED WEBSITE GROWTH TREE (Scrubbed Live Tree + Visual Mini-Charts — Zero Code Tags) -->
+    <section class="section section--well" id="roadmap">
+      <div class="wrap">
+        <div class="section-head section-head--wide">
+          <h2 class="section-title">How finishing this website brings more stages.</h2>
+          <p class="section-lead">
+            From this early concept draft to a complete speaker brand that earns more visits, faster decisions, and booked calls.
+          </p>
+        </div>
+
+        <div class="dom-tree" id="dom-tree">
+          <!-- Level 0: Root -->
+          <div class="dom-tree__level dom-tree__level--root">
+            <div class="tree-node tree-node--root" data-tree-node="0">
+              <strong>Today&rsquo;s Early Concept Draft</strong>
+              <p>A visual starting point, not the final build. Here is how we expand it into your complete speaker home.</p>
+            </div>
+          </div>
+
+          <!-- Scrubbed SVG Branch Connectors -->
+          <div class="dom-tree__connectors" aria-hidden="true">
+            <svg viewBox="0 0 900 72" preserveAspectRatio="none" class="dom-tree__svg">
+              <path class="tree-line" d="M 450 0 L 450 32 L 150 32 L 150 72" />
+              <path class="tree-line" d="M 450 0 L 450 72" />
+              <path class="tree-line" d="M 450 0 L 450 32 L 750 32 L 750 72" />
+            </svg>
+          </div>
+
+          <!-- Level 1: What Brux Builds (From Brux Website Plan) -->
+          <div class="dom-tree__level dom-tree__level--branches">
+            <article class="tree-node tree-node--branch" data-tree-node="1">
+              <h3>Your Brand &amp; Palette</h3>
+              <p>Custom colors, typography, and polished photography tailored to your executive voice, never a generic template.</p>
+            </article>
+
+            <article class="tree-node tree-node--branch" data-tree-node="2">
+              <h3>Subpages, Clips &amp; One-Sheet</h3>
+              <p>Dedicated pages for your keynotes, book, edited video clips, and a downloadable PDF committees can share.</p>
+            </article>
+
+            <article class="tree-node tree-node--branch" data-tree-node="3">
+              <h3>Easy Scheduling &amp; Search</h3>
+              <p>Direct booking calendar, clean inquiry flow, and search visibility (SEO &amp; AI) connected to your LinkedIn.</p>
+            </article>
+          </div>
+
+          <!-- Scrubbed SVG Connectors to Outcome Charts -->
+          <div class="dom-tree__connectors" aria-hidden="true">
+            <svg viewBox="0 0 900 64" preserveAspectRatio="none" class="dom-tree__svg">
+              <path class="tree-line tree-line--leaf" d="M 150 0 L 150 64" />
+              <path class="tree-line tree-line--leaf" d="M 450 0 L 450 64" />
+              <path class="tree-line tree-line--leaf" d="M 750 0 L 750 64" />
+            </svg>
+          </div>
+
+          <!-- Level 2: Visual Outcome Cards with Mini-Charts (Zero Generic Icons) -->
+          <div class="dom-tree__level dom-tree__level--outcomes">
+            <div class="tree-node tree-node--outcome" data-tree-node="4">
+              <div class="outcome-chart" aria-hidden="true">
+                <svg viewBox="0 0 220 72">
+                  <path d="M 12 58 L 58 48 L 106 38 L 156 22 L 208 10" stroke="var(--color-accent-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M 12 58 L 58 48 L 106 38 L 156 22 L 208 10 L 208 66 L 12 66 Z" fill="var(--color-accent)" opacity="0.16" />
+                  <circle cx="208" cy="10" r="4.5" fill="var(--color-accent-deep)" />
+                </svg>
+              </div>
+              <strong>More Organizers Find You</strong>
+              <p>Higher visits from event planners and readers searching for healthcare &amp; self-funded speakers.</p>
+            </div>
+
+            <div class="tree-node tree-node--outcome" data-tree-node="5">
+              <div class="outcome-chart" aria-hidden="true">
+                <svg viewBox="0 0 220 72">
+                  <rect x="16" y="14" width="188" height="12" rx="6" fill="var(--color-accent-deep)" opacity="0.18" />
+                  <rect x="16" y="14" width="154" height="12" rx="6" fill="var(--color-accent-deep)" />
+                  <rect x="16" y="34" width="188" height="12" rx="6" fill="var(--color-accent-deep)" opacity="0.18" />
+                  <rect x="16" y="34" width="132" height="12" rx="6" fill="var(--color-accent-deep)" opacity="0.72" />
+                  <rect x="16" y="54" width="188" height="12" rx="6" fill="var(--color-accent-deep)" opacity="0.18" />
+                  <rect x="16" y="54" width="172" height="12" rx="6" fill="var(--color-accent-deep)" opacity="0.9" />
+                </svg>
+              </div>
+              <strong>Everything Easy to Read</strong>
+              <p>Planners and fans read your bio, watch real clips, and review your book in one clear place.</p>
+            </div>
+
+            <div class="tree-node tree-node--outcome" data-tree-node="6">
+              <div class="outcome-chart" aria-hidden="true">
+                <svg viewBox="0 0 220 72">
+                  <rect x="24" y="10" width="172" height="52" rx="10" fill="var(--color-card)" stroke="var(--color-accent-deep)" stroke-width="1.5" opacity="0.85" />
+                  <rect x="40" y="24" width="44" height="10" rx="4" fill="var(--color-accent-deep)" opacity="0.25" />
+                  <rect x="92" y="24" width="44" height="10" rx="4" fill="var(--color-accent-deep)" opacity="0.25" />
+                  <rect x="144" y="24" width="36" height="10" rx="4" fill="var(--color-accent-deep)" />
+                  <path d="M 42 46 L 52 52 L 66 39" stroke="var(--color-accent-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <rect x="78" y="43" width="96" height="7" rx="3.5" fill="var(--color-accent-deep)" opacity="0.35" />
+                </svg>
+              </div>
+              <strong>Easier Call &amp; Stage Booking</strong>
+              <p>Direct scheduling turns website visitors and outreach replies into confirmed speaking calls.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RADIAL TASTE-SKILL CLOSING MOMENT (Single CTA -> Brux, No Charles LinkedIn) -->
+    <section class="closing" id="closing">
+      <div class="closing__sticky">
+        <div class="closing__iris" id="closing-iris" aria-hidden="true"></div>
+        <div class="closing__ring" id="closing-ring" aria-hidden="true"></div>
+
+        <div class="wrap closing__stage">
+          <div class="closing__beat closing__beat--1" id="closing-beat-1">
+            <h2 class="closing__phrase">
+              Stop settling for an<br />outdated stage presence.
+            </h2>
+          </div>
+
+          <div class="closing__beat closing__beat--2" id="closing-beat-2">
+            <h2 class="closing__phrase">
+              Start <span class="text-gold">owning</span> the room.
+            </h2>
+            <div class="closing__lockup">
+              <span>CHARLES GRAGG</span>
+              <span class="closing__x" aria-hidden="true">&times;</span>
+              <span>BRUX</span>
+            </div>
+            <div class="closing__actions">
+              <a href="https://www.brux.site" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                <span>Continue the Conversation</span>
+                <span class="morph-slot" data-morph-from="arrow-right" data-morph-to="arrow-up-right" aria-hidden="true">
+                  <MorphIcon icon={ArrowRight} size={16} strokeWidth={2} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clear Draft Clarification Footer + Creator LinkedIn -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__draft">
+      <div class="site-footer__draft-main">
+        <h3 class="site-footer__heading">This is an Early Concept Draft, Not the Final Website.</h3>
+        <p class="site-footer__desc">
+          A draft is a visual preview built to show how your finished speaker platform could be structured and designed. To see a completed production website built by our team, visit Brux.
+        </p>
+      </div>
+      <div class="site-footer__draft-actions">
+        <a href="https://www.brux.site" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <span>See Finished Websites at Brux</span>
+          <span class="morph-slot" data-morph-from="arrow-right" data-morph-to="arrow-up-right" aria-hidden="true">
+            <MorphIcon icon={ArrowRight} size={16} strokeWidth={2} />
+          </span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/jhon-perozo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-footer__creator"
+        >
+          <span>Crafted by Jhon Perozo &middot; LinkedIn</span>
+          <MorphIcon icon={ExternalLink} size={14} strokeWidth={1.8} />
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>

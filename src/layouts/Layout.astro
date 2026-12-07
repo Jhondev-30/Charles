@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Charles Gragg — Healthcare & Self-Funded Benefits Keynote Speaker | Concept Draft by Brux',
+  description = 'Executive Keynote Speaker Concept Draft prepared exclusively for Charles W. Gragg, CEBS, REBC, RHU by Brux. 45+ years of healthcare, self-funded health plans, and TPA leadership.'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-motion="full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#13151d" />
+    <meta property="og:title" content="Charles Gragg — Executive Keynote Speaker | Concept Draft by Brux" />
+    <meta property="og:description" content="Stop renting your health insurance. Buy it, own it, and run it like any other segment of your business." />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>
