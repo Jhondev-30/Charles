@@ -659,11 +659,11 @@
 
 .testimonial-spread__mark--open {
   margin-bottom: var(--space-md);
+  transform: rotate(180deg);
 }
 
 .testimonial-spread__mark--close {
   align-self: flex-end;
-  transform: rotate(180deg);
   margin-top: var(--space-sm);
   margin-bottom: var(--space-lg);
 }
