@@ -98,22 +98,20 @@ function runCharlesIntro() {
     // Phase 2 (1.45s -> 2.55s): Pixel-locked FLIP glide into Hero portrait slot & Navbar brand lockup
     tl.add(() => {
       const targetMediaRect = heroMedia.getBoundingClientRect();
-      const targetBrandRect = navBrand.getBoundingClientRect();
+      const navFirstEl = document.getElementById('nav-first') || navBrand;
+      const navLastEl = document.getElementById('nav-last') || navBrand;
+      const targetFirstRect = navFirstEl.getBoundingClientRect();
+      const targetLastRect = navLastEl.getBoundingClientRect();
       const firstRect = wordFirst.getBoundingClientRect();
       const lastRect = wordLast.getBoundingClientRect();
 
-      const brandHeight = Math.max(targetBrandRect.height, 16);
-      const firstScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(firstRect.height, 24)));
-      const lastScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(lastRect.height, 24)));
+      const firstScale = targetFirstRect.width / Math.max(firstRect.width, 1);
+      const lastScale = targetLastRect.width / Math.max(lastRect.width, 1);
 
-      const targetFirstCenterX = targetBrandRect.left + targetBrandRect.width * 0.32;
-      const targetLastCenterX = targetBrandRect.left + targetBrandRect.width * 0.77;
-      const targetCenterY = targetBrandRect.top + targetBrandRect.height * 0.5;
-
-      const firstDx = targetFirstCenterX - (firstRect.left + firstRect.width * 0.5);
-      const firstDy = targetCenterY - (firstRect.top + firstRect.height * 0.5);
-      const lastDx = targetLastCenterX - (lastRect.left + lastRect.width * 0.5);
-      const lastDy = targetCenterY - (lastRect.top + lastRect.height * 0.5);
+      const firstDx = (targetFirstRect.left + targetFirstRect.width * 0.5) - (firstRect.left + firstRect.width * 0.5);
+      const firstDy = (targetFirstRect.top + targetFirstRect.height * 0.5) - (firstRect.top + firstRect.height * 0.5);
+      const lastDx = (targetLastRect.left + targetLastRect.width * 0.5) - (lastRect.left + lastRect.width * 0.5);
+      const lastDy = (targetLastRect.top + targetLastRect.height * 0.5) - (lastRect.top + lastRect.height * 0.5);
 
       const moveTl = gsap.timeline();
 
@@ -191,24 +189,16 @@ function runCharlesIntro() {
           },
           0.55
         )
-        // Simultaneous zero-flicker handoff for Navbar name
-        .to(
-          navBrand,
-          {
-            opacity: 1,
-            duration: 0.24,
-            ease: 'power1.out'
-          },
-          0.84
-        )
+        // Simultaneous zero-flicker handoff for Navbar name once pixel-aligned
+        .set(navBrand, { opacity: 1 }, 0.96)
         .to(
           [wordFirst, wordLast],
           {
             opacity: 0,
-            duration: 0.24,
+            duration: 0.14,
             ease: 'power1.out'
           },
-          0.84
+          0.97
         )
         // Reveal underlying pixel-identical heroMedia FIRST before cleanup hides overlay
         .add(() => {
