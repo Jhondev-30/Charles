@@ -7,9 +7,12 @@ interface Props {
 }
 
 const {
-  title = 'Charles Gragg — Healthcare & Self-Funded Benefits Keynote Speaker | Concept Draft by Brux',
-  description = 'Executive Keynote Speaker Concept Draft prepared exclusively for Charles W. Gragg, CEBS, REBC, RHU by Brux. 45+ years of healthcare, self-funded health plans, and TPA leadership.'
+  title = 'Charles Gragg | Executive Healthcare Keynote Speaker',
+  description = 'Stop renting your health insurance. Buy it, own it, and run it like any other segment of your business. Executive speaker website concept by Brux.'
 } = Astro.props;
+
+const siteUrl = 'https://charles-gragg.pages.dev';
+const ogImage = `${siteUrl}/og-image.jpg`;
 ---
 
 <!DOCTYPE html>
@@ -19,10 +22,31 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#13151d" />
-    <meta property="og:title" content="Charles Gragg — Executive Keynote Speaker | Concept Draft by Brux" />
-    <meta property="og:description" content="Stop renting your health insurance. Buy it, own it, and run it like any other segment of your business." />
+    <meta name="theme-color" content="#07090e" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, iMessage, Slack) -->
+    <meta property="og:site_name" content="Charles W. Gragg" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content="Charles W. Gragg | Executive Keynote Speaker" />
+    <meta property="og:description" content="Healthcare Is Your 2nd Largest Expense. Run It Like an Asset. Executive speaker website concept by Brux." />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Charles W. Gragg — Healthcare Is Your 2nd Largest Expense. Run It Like an Asset." />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Charles W. Gragg | Executive Keynote Speaker" />
+    <meta name="twitter:description" content="Healthcare Is Your 2nd Largest Expense. Run It Like an Asset." />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
