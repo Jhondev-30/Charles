@@ -28,11 +28,69 @@ const ICONS = {
 };
 
 export function initMorphIcons() {
-  try {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reducedMode = prefersReducedMotion ? 'always' : 'user';
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMode = prefersReducedMotion ? 'always' : 'user';
 
-    document.querySelectorAll('[data-morph-from][data-morph-to]').forEach((slot) => {
+  // 1. Mobile Hamburger Menu (completely independent of morphicons so it ALWAYS works)
+  const menuBtn = document.getElementById('menu-toggle');
+  const menuIconSlot = document.getElementById('menu-morph-slot');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (menuBtn && mobileMenu) {
+    let menuMorph = null;
+    if (menuIconSlot) {
+      try {
+        const temp = document.createElement('span');
+        const m = createMorph(temp, {
+          icon: ICONS.menu,
+          size: 20,
+          strokeWidth: 2,
+          color: 'currentColor',
+          spring: 'snappy',
+          reducedMotion: reducedMode
+        });
+        if (temp.querySelector('svg')) {
+          menuIconSlot.innerHTML = '';
+          while (temp.firstChild) menuIconSlot.appendChild(temp.firstChild);
+          menuMorph = m;
+        }
+      } catch (err) {
+        console.warn('Menu morph skipped, keeping static SVG:', err);
+      }
+    }
+
+    const syncMenu = (isOpen) => {
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu.hidden = !isOpen;
+      mobileMenu.classList.toggle('is-open', isOpen);
+      if (menuMorph) {
+        try {
+          menuMorph.morphTo(isOpen ? ICONS.x : ICONS.menu);
+        } catch {}
+      }
+    };
+
+    menuBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+      syncMenu(!currentlyOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => syncMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        syncMenu(false);
+      }
+    });
+  }
+
+  // 2. Button Icon Morphs (isolated per slot)
+  document.querySelectorAll('[data-morph-from][data-morph-to]').forEach((slot) => {
+    try {
       const fromKey = slot.getAttribute('data-morph-from');
       const toKey = slot.getAttribute('data-morph-to');
       const fromIcon = fromKey ? ICONS[fromKey] : null;
@@ -58,38 +116,8 @@ export function initMorphIcons() {
         trigger.addEventListener('focus', () => morph.morphTo(toIcon));
         trigger.addEventListener('blur', () => morph.morphTo(fromIcon));
       }
-    });
-
-    const menuBtn = document.getElementById('menu-toggle');
-    const menuIconSlot = document.getElementById('menu-morph-slot');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (menuBtn && menuIconSlot && mobileMenu) {
-      menuIconSlot.innerHTML = '';
-      const menuMorph = createMorph(menuIconSlot, {
-        icon: ICONS.menu,
-        size: 20,
-        strokeWidth: 2,
-        spring: 'snappy',
-        reducedMotion: reducedMode
-      });
-
-      const syncMenu = (isOpen) => {
-        menuBtn.setAttribute('aria-expanded', String(isOpen));
-        mobileMenu.hidden = !isOpen;
-        menuMorph.morphTo(isOpen ? ICONS.x : ICONS.menu);
-      };
-
-      menuBtn.addEventListener('click', () => {
-        const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
-        syncMenu(!currentlyOpen);
-      });
-
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => syncMenu(false));
-      });
+    } catch (err) {
+      console.warn('Morph slot skipped:', err);
     }
-  } catch (err) {
-    console.warn('Morphicons init skipped:', err);
-  }
+  });
 }

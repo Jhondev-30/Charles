@@ -16,6 +16,7 @@ function runCharlesIntro() {
   const backdrop = document.getElementById('intro-backdrop');
   const portrait = document.getElementById('intro-portrait');
   const portraitImg = document.getElementById('intro-portrait-img');
+  const portraitBlend = document.getElementById('intro-portrait-blend');
   const wordFirst = document.getElementById('intro-word-first');
   const wordLast = document.getElementById('intro-word-last');
   const heroMedia = document.querySelector('#hero .hero__cinema-media');
@@ -27,9 +28,6 @@ function runCharlesIntro() {
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
-    intro.style.display = 'none';
-    intro.style.pointerEvents = 'none';
-    intro.classList.add('is-done');
     if (heroMedia) heroMedia.style.opacity = '';
     if (heroCopy) {
       heroCopy.style.opacity = '';
@@ -37,7 +35,12 @@ function runCharlesIntro() {
     }
     if (navBrand) navBrand.style.opacity = '';
     if (siteHeader) siteHeader.style.opacity = '';
-    document.documentElement.classList.add('intro-done');
+    requestAnimationFrame(() => {
+      intro.style.display = 'none';
+      intro.style.pointerEvents = 'none';
+      intro.classList.add('is-done');
+      document.documentElement.classList.add('intro-done');
+    });
   };
 
   // Skip immediately for reduced motion or if user loaded scrolled down the page
@@ -47,7 +50,7 @@ function runCharlesIntro() {
   }
 
   // Hard failsafe: never allow intro to stay stuck under any circumstance
-  const safetyTimer = window.setTimeout(cleanup, 3100);
+  const safetyTimer = window.setTimeout(cleanup, 4200);
 
   try {
     if (!portrait || !portraitImg || !wordFirst || !wordLast || !heroMedia || !navBrand) {
@@ -56,7 +59,7 @@ function runCharlesIntro() {
       return;
     }
 
-    // Prepare underlying real targets so there is zero double-image flicker
+    // Hide underlying real elements until the exact handoff frame
     heroMedia.style.opacity = '0';
     navBrand.style.opacity = '0';
     if (heroCopy) {
@@ -64,13 +67,20 @@ function runCharlesIntro() {
       heroCopy.style.transform = 'translateY(18px)';
     }
 
-    const isMobile = window.innerWidth < 810;
-    const startClip = isMobile ? 'inset(22% 16% round 10px)' : 'inset(20% 33% round 10px)';
+    // Lock initial portrait rect in px so GSAP interpolates smoothly with zero jump
+    const initRect = portrait.getBoundingClientRect();
+    gsap.set(portrait, {
+      left: initRect.left,
+      top: initRect.top,
+      width: initRect.width,
+      height: initRect.height,
+      xPercent: 0,
+      yPercent: 0,
+      transform: 'none'
+    });
+    gsap.set(portraitImg, { scale: 1.09 });
 
-    gsap.set(portrait, { clipPath: startClip });
-    gsap.set(portraitImg, { scale: 1.2 });
-
-    // Trigger letter reveal upward via CSS class
+    // Trigger upward letter mask reveal
     requestAnimationFrame(() => {
       intro.classList.add('is-revealing');
     });
@@ -82,32 +92,22 @@ function runCharlesIntro() {
       }
     });
 
-    // Phase 1: subtle portrait breathe while letters rise
-    tl.to(portraitImg, { scale: 1.13, duration: 0.9, ease: 'power2.out' }, 0.05);
+    // Phase 1 (0 -> 1.45s): Unhurried editorial beat — full portrait framed cleanly while "Charles / Gragg" rise
+    tl.to(portraitImg, { scale: 1.03, duration: 1.35, ease: 'power2.out' }, 0.05);
 
-    // Phase 2: FLIP glide portrait -> Hero slot, "Charles" & "Gragg" -> Navbar brand lockup
+    // Phase 2 (1.45s -> 2.55s): Pixel-locked FLIP glide into Hero portrait slot & Navbar brand lockup
     tl.add(() => {
       const targetMediaRect = heroMedia.getBoundingClientRect();
       const targetBrandRect = navBrand.getBoundingClientRect();
       const firstRect = wordFirst.getBoundingClientRect();
       const lastRect = wordLast.getBoundingClientRect();
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      // Compute exact clip-path inset for portrait to match heroMedia rectangle
-      const topPct = Math.max(0, (targetMediaRect.top / vh) * 100);
-      const rightPct = Math.max(0, ((vw - targetMediaRect.right) / vw) * 100);
-      const bottomPct = Math.max(0, ((vh - targetMediaRect.bottom) / vh) * 100);
-      const leftPct = Math.max(0, (targetMediaRect.left / vw) * 100);
-
-      // Compute exact scale & translation for "Charles" and "Gragg" into navbar brandLockup
       const brandHeight = Math.max(targetBrandRect.height, 16);
       const firstScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(firstRect.height, 24)));
       const lastScale = Math.min(0.45, Math.max(0.14, brandHeight / Math.max(lastRect.height, 24)));
 
-      const targetFirstCenterX = targetBrandRect.left + targetBrandRect.width * 0.34;
-      const targetLastCenterX = targetBrandRect.left + targetBrandRect.width * 0.78;
+      const targetFirstCenterX = targetBrandRect.left + targetBrandRect.width * 0.32;
+      const targetLastCenterX = targetBrandRect.left + targetBrandRect.width * 0.77;
       const targetCenterY = targetBrandRect.top + targetBrandRect.height * 0.5;
 
       const firstDx = targetFirstCenterX - (firstRect.left + firstRect.width * 0.5);
@@ -121,8 +121,13 @@ function runCharlesIntro() {
         .to(
           portrait,
           {
-            clipPath: `inset(${topPct.toFixed(2)}% ${rightPct.toFixed(2)}% ${bottomPct.toFixed(2)}% ${leftPct.toFixed(2)}% round 0px)`,
-            duration: 0.92,
+            left: targetMediaRect.left,
+            top: targetMediaRect.top,
+            width: targetMediaRect.width,
+            height: targetMediaRect.height,
+            borderRadius: 0,
+            boxShadow: 'none',
+            duration: 1.02,
             ease: 'power4.inOut'
           },
           0
@@ -131,14 +136,19 @@ function runCharlesIntro() {
           portraitImg,
           {
             scale: 1,
-            x: (targetMediaRect.left + targetMediaRect.width / 2) - vw / 2,
-            y: (targetMediaRect.top + targetMediaRect.height / 2) - vh / 2,
-            width: targetMediaRect.width,
-            height: targetMediaRect.height,
-            duration: 0.92,
+            duration: 1.02,
             ease: 'power4.inOut'
           },
           0
+        )
+        .to(
+          portraitBlend,
+          {
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power2.inOut'
+          },
+          0.25
         )
         .to(
           wordFirst,
@@ -146,7 +156,7 @@ function runCharlesIntro() {
             x: firstDx,
             y: firstDy,
             scale: firstScale,
-            duration: 0.88,
+            duration: 0.96,
             ease: 'power4.inOut'
           },
           0.02
@@ -157,7 +167,7 @@ function runCharlesIntro() {
             x: lastDx,
             y: lastDy,
             scale: lastScale,
-            duration: 0.88,
+            duration: 0.96,
             ease: 'power4.inOut'
           },
           0.02
@@ -166,61 +176,48 @@ function runCharlesIntro() {
           backdrop,
           {
             opacity: 0,
-            duration: 0.65,
+            duration: 0.7,
             ease: 'power2.inOut'
           },
-          0.32
+          0.35
         )
         .to(
           heroCopy,
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.7,
             ease: 'power3.out'
           },
-          0.48
+          0.55
+        )
+        // Simultaneous zero-flicker handoff for Navbar name
+        .to(
+          navBrand,
+          {
+            opacity: 1,
+            duration: 0.24,
+            ease: 'power1.out'
+          },
+          0.84
         )
         .to(
           [wordFirst, wordLast],
           {
             opacity: 0,
-            duration: 0.22,
+            duration: 0.24,
             ease: 'power1.out'
           },
-          0.74
+          0.84
         )
-        .to(
-          navBrand,
-          {
-            opacity: 1,
-            duration: 0.22,
-            ease: 'power1.out'
-          },
-          0.72
-        )
-        .to(
-          heroMedia,
-          {
-            opacity: 1,
-            duration: 0.2,
-            ease: 'power1.out'
-          },
-          0.76
-        )
-        .to(
-          portrait,
-          {
-            opacity: 0,
-            duration: 0.22,
-            ease: 'power1.out'
-          },
-          0.78
-        );
-    }, 0.96);
+        // Reveal underlying pixel-identical heroMedia FIRST before cleanup hides overlay
+        .add(() => {
+          heroMedia.style.opacity = '1';
+        }, 1.02);
+    }, 1.42);
 
     // Reserve timeline length for Phase 2 completion
-    tl.to({}, { duration: 1.05 });
+    tl.to({}, { duration: 1.15 });
   } catch (err) {
     console.warn('Intro transition fallback:', err);
     window.clearTimeout(safetyTimer);

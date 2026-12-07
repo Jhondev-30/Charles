@@ -16,7 +16,7 @@
 }
 
 /* ==========================================================================
-   Opening Intro Transition (Centered Clipped Portrait + Split "Charles / Gragg")
+   Opening Intro Transition (Portrait-Framed Center + Split "Charles / Gragg")
    ========================================================================== */
 @keyframes introFailsafe {
   0%, 92% { opacity: 1; visibility: visible; }
@@ -29,7 +29,7 @@
   z-index: 900;
   overflow: hidden;
   pointer-events: none;
-  animation: introFailsafe 3.5s linear forwards;
+  animation: introFailsafe 4.8s linear forwards;
 }
 
 .intro-stage.is-done {
@@ -43,12 +43,17 @@
 }
 
 .intro-portrait {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  clip-path: inset(20% 33% round 10px);
-  will-change: clip-path, opacity;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: clamp(230px, 24vw, 330px);
+  height: clamp(310px, 34vw, 440px);
+  transform: translate(-50%, -50%);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #040508;
+  box-shadow: 0 28px 80px -24px rgba(0, 0, 0, 0.85);
+  will-change: left, top, width, height, border-radius, opacity;
 }
 
 .intro-portrait__img {
@@ -56,32 +61,44 @@
   height: 100%;
   object-fit: cover;
   object-position: center 14%;
-  will-change: transform, width, height;
+  will-change: transform;
 }
 
 .intro-portrait__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 9, 14, 0.72) 0%, transparent 48%);
+  background: linear-gradient(to top, rgba(7, 9, 14, 0.55) 0%, transparent 42%);
+  pointer-events: none;
+}
+
+.intro-portrait__blend {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    linear-gradient(to left, #07090e 0%, rgba(7, 9, 14, 0.85) 14%, rgba(7, 9, 14, 0.32) 34%, transparent 56%),
+    linear-gradient(to top, #07090e 0%, rgba(7, 9, 14, 0.65) 16%, transparent 38%),
+    linear-gradient(to bottom, #07090e 0%, transparent 18%),
+    linear-gradient(to right, #07090e 0%, transparent 14%);
   pointer-events: none;
 }
 
 .intro-words {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: clamp(20px, 5vw, 84px);
+  padding-inline: clamp(24px, 6vw, 96px);
   pointer-events: none;
 }
 
 .intro-word {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(46px, 7.6vw, 128px);
+  font-size: clamp(46px, 7.2vw, 118px);
   line-height: 0.96;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   color: #f4f2ed;
   white-space: nowrap;
   transform-origin: center center;
@@ -97,7 +114,7 @@
 .intro-ch {
   display: inline-block;
   transform: translateY(108%);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
 }
 
 .intro-stage.is-revealing .intro-ch {
@@ -106,17 +123,24 @@
 
 @media (max-width: 810px) {
   .intro-portrait {
-    clip-path: inset(22% 16% round 10px);
+    width: min(62vw, 250px);
+    height: min(76vw, 320px);
+  }
+
+  .intro-portrait__blend {
+    background:
+      linear-gradient(to top, #07090e 4%, rgba(7, 9, 14, 0.72) 26%, transparent 56%),
+      linear-gradient(to bottom, #07090e 0%, transparent 18%);
   }
 
   .intro-words {
     flex-direction: column;
     justify-content: space-between;
-    padding: 13svh 6vw;
+    padding: 12svh 7vw;
   }
 
   .intro-word {
-    font-size: clamp(42px, 14vw, 76px);
+    font-size: clamp(38px, 12.5vw, 64px);
   }
 
   .intro-word--first {
@@ -277,6 +301,10 @@
   cursor: pointer;
   align-items: center;
   justify-content: center;
+}
+
+.mobile-menu[hidden] {
+  display: none !important;
 }
 
 .mobile-menu {
